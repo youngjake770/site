@@ -8,7 +8,7 @@ import { ValueProposition } from '../components';
 
 // Metadata configuration
 export const metadata: Metadata = {
-  title: 'Our Case Studies | SANFORDEV',
+  title: 'Our Case Studies | openheptagon',
   description:
     "Explore our case studies showcasing successful React and Next.js projects. See how we've helped startups and enterprises transform their digital presence.",
   alternates: {
@@ -20,27 +20,27 @@ export const metadata: Metadata = {
     'Websites for startups, businesses, and enterprises',
     'Web applications and software solutions for business growth',
     'Mississippi custom computer programming web development services',
-    'SANFORDEV is a Next.js, TypeScript, and React.js ecosystem technical software engineering, responsive web design, and general technology systems consulting business in Clinton, MS near Jackson, Mississippi',
+    'openheptagon is a Next.js, TypeScript, and React.js ecosystem technical software engineering, responsive web design, and general technology systems consulting business in Clinton, MS near Jackson, Mississippi',
     'JavaScipt remote online computer training and education',
     'Emergency website and general technical support for businesses in the U.S.',
   ],
   openGraph: {
-    title: 'Case Studies & Development Projects | SANFORDEV',
+    title: 'Case Studies & Development Projects | openheptagon',
     description:
       'Explore our portfolio of successful React and Next.js projects for startups and enterprises.',
-    url: 'https://sanfordev.com/portfolio',
+    url: 'https://openheptagon.com/portfolio',
     images: [
       {
         url: '/images/portfolio-social.webp',
         width: 1200,
         height: 630,
-        alt: 'SANFORDEV Consulting Portfolio',
+        alt: 'openheptagon Consulting Portfolio',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Case Studies & Development Projects | SANFORDEV Consulting',
+    title: 'Case Studies & Development Projects | openheptagon Consulting',
     description:
       'Explore our portfolio of successful React and Next.js projects.',
     images: ['/images/portfolio-social.webp'],
@@ -70,11 +70,10 @@ export default function PortfolioRoute() {
               'text-slate-600 dark:text-slate-300'
             )}
           >
-            At SANFORDEV Consulting, we blend a city boy's sensibility with deep
-            agrarian roots. We cultivate genuine relationships and gather top
-            talent and trusted partners to nurture every project from idea to
-            reality. Explore our case studies to see how we help businesses
-            grow—rooted in authenticity, care, and a forward-thinking approach.
+            Explore selected projects that demonstrate how technology,
+            collaboration, and practical problem-solving come together. Each
+            case study highlights the challenges, approaches, and solutions
+            involved in turning ideas into meaningful results.
           </p>
           <PortfolioHero />
         </div>
@@ -86,9 +85,9 @@ export default function PortfolioRoute() {
           <CaseStudyCard key={study.id} index={index} {...study} />
         ))}
       </section>
-      <section className="w-full px-0 md:px-8 lg:px-32 lg:py-8">
+      {/* <section className="w-full px-0 md:px-8 lg:px-32 lg:py-8">
         <ValueProposition />
-      </section>
+      </section> */}
     </PageWrapper>
   );
 }

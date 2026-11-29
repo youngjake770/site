@@ -21,10 +21,10 @@ export default function PrivacyContent() {
           <p className={cn('text-base leading-relaxed', 'mb-3')}>
             This Privacy Policy applies to all data collected via our website{' '}
             <Link href="/" variant="inlineLink">
-              sanfordev.com
+              openheptagon.com
             </Link>
-            , along with any services or events associated with SANFORDEV
-            Consulting.
+            , along with any services or events associated with Open Heptagon,
+            Inc.
           </p>
           <p className={cn('text-base leading-relaxed')}>
             By using our website, you agree to the collection and processing of
@@ -99,19 +99,19 @@ export default function PrivacyContent() {
           </p>
           <div className="space-y-1">
             <p className="text-slate-800 dark:text-frost font-medium">
-              SANFORDEV Consulting LLC
+              Open Heptagon, Inc.
             </p>
             <p className="text-slate-600 dark:text-frost/80">
-              110 Lake Forest Ln, Clinton, MS 39056
+              1900 Camden Avenue, Suite 101 San Jose, CA
             </p>
             <p className="text-slate-600 dark:text-frost/80">
-              <Link href="mailto:hey@sanfor.dev" variant="inlineLink">
-                hey@sanfor.dev
+              <Link href="mailto:support@openheptagon.com" variant="inlineLink">
+                support@openheptagon.com
               </Link>
             </p>
             <p className="text-slate-600 dark:text-frost/80">
-              <Link href="tel:+16623126815" variant="inlineLink">
-                +1 (662) 312-6815
+              <Link href="tel:+16502603527" variant="inlineLink">
+                +1 (650) 260-3527
               </Link>
             </p>
           </div>

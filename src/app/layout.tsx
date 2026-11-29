@@ -68,14 +68,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
 export const metadata: Metadata = {
   title: {
-    default: 'SANFORDEV Consulting | Modern Web Development Services',
-    template: '%s | SANFORDEV Consulting',
+    default: 'openheptagon Consulting | Modern Web Development Services',
+    template: '%s | openheptagon Consulting',
   },
   description:
     'Expert React ecosystem development services for startups and enterprises. Performance-focused web applications built with Next.js, TypeScript, and modern tools.',
   keywords: [
-    'SANFORDEV CONSULTING LLC',
-    'SANFORDEV',
+    'openheptagon CONSULTING LLC',
+    'openheptagon',
     'Eliot Sanford',
     'Sanford, Eliot',
     'hey@sanfor.dev',
@@ -119,7 +119,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Eliot Sanford', url: 'https://www.techieeliot.com' }],
   creator: 'Eliot Sanford',
-  publisher: 'SANFORDEV Consulting LLC',
+  publisher: 'openheptagon Consulting LLC',
   formatDetection: {
     email: true,
     address: true,
@@ -128,7 +128,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     domains.primary ||
       process.env.NEXT_PUBLIC_SITE_URL ||
-      'https://sanfordev.com'
+      'https://openheptagon.com'
   ),
   alternates: {
     canonical: '/',
@@ -137,17 +137,17 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'SANFORDEV Consulting | Modern Web Development Services',
+    title: 'openheptagon Consulting | Modern Web Development Services',
     description:
       'Expert React ecosystem development services for startups and enterprises. Performance-focused web applications built with Next.js, TypeScript, and modern tools.',
     url: domains.primary,
-    siteName: 'SANFORDEV Consulting',
+    siteName: 'openheptagon Consulting',
     images: [
       {
         url: `${domains.primary}/images/social-card.webp`,
         width: 1200,
         height: 630,
-        alt: 'SANFORDEV Consulting - React Ecosystem Specialists',
+        alt: 'openheptagon Consulting - React Ecosystem Specialists',
       },
     ],
     locale: 'en_US',
@@ -155,7 +155,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SANFORDEV Consulting | Modern Web Development Services',
+    title: 'openheptagon Consulting | Modern Web Development Services',
     description:
       'Expert React ecosystem development services for startups and enterprises.',
     creator: '@techieEliot',

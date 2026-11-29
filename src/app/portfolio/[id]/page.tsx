@@ -24,21 +24,21 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
   }
 
   return {
-    title: `${caseStudy.title} | SANFORDEV`,
+    title: `${caseStudy.title} | openheptagon`,
     description: caseStudy.description,
     alternates: {
       canonical: `/portfolio/${params.id}`,
     },
     keywords: [
-      'SANFORDEV Consulting Case Study',
+      'openheptagon Consulting Case Study',
       caseStudy.title,
       caseStudy.description,
       'Web Development services supporting startups, businesses, and enterprises focused on React, Next.js, and TypeScript programming ecosystem',
     ],
     openGraph: {
-      title: `${caseStudy.title} | SANFORDEV Case Study`,
+      title: `${caseStudy.title} | openheptagon Case Study`,
       description: caseStudy.description,
-      url: `https://sanfordev.com/portfolio/${params.id}`,
+      url: `https://openheptagon.com/portfolio/${params.id}`,
       images: [
         {
           url: caseStudy.image || '/images/portfolio-social.webp',
@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${caseStudy.title} | SANFORDEV Consulting Case Study`,
+      title: `${caseStudy.title} | openheptagon Consulting Case Study`,
       description: caseStudy.description,
       images: [caseStudy.image || '/images/portfolio-social.webp'],
     },

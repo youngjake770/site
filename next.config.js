@@ -53,7 +53,7 @@ let config = {
       },
       {
         protocol: 'https',
-        hostname: 'sanfordev.netlify.app',
+        hostname: 'openheptagon.netlify.app',
       },
       {
         protocol: 'https',

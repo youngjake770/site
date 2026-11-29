@@ -3,7 +3,7 @@ import { ServicesMainContent, ServicesSidebar } from './components';
 import PageWrapper from '@/components/PageWrapper';
 
 export const metadata: Metadata = {
-  title: 'Our Services | SANFORDEV',
+  title: 'Our Services | openheptagon',
   description:
     'Specialized React ecosystem services including front-end development, performance optimization, UI/UX implementation, and technical consulting for startups and enterprises.',
   alternates: {
@@ -11,15 +11,15 @@ export const metadata: Metadata = {
   },
   keywords: [
     'Mississippi custom computer programming web development services',
-    'SANFORDEV is a Next.js, TypeScript, and React.js ecosystem technical software engineering, responsive web design, and general technology systems consulting business in Clinton, MS near Jackson, Mississippi',
+    'openheptagon is a Next.js, TypeScript, and React.js ecosystem technical software engineering, responsive web design, and general technology systems consulting business in Clinton, MS near Jackson, Mississippi',
     'JavaScipt remote online computer training and education',
     'Emergency website and general technical support for businesses in the U.S.',
   ],
   openGraph: {
-    title: 'Hire Us | SANFORDEV',
+    title: 'Hire Us | openheptagon',
     description:
       'From front-end development to performance optimization, we offer specialized React ecosystem services for modern web applications.',
-    url: 'https://sanfordev.com/services',
+    url: 'https://openheptagon.com/services',
     images: [
       {
         url: '/images/services-social.webp',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hire Us for Your React & Next.js Needs | SANFORDEV',
+    title: 'Hire Us for Your React & Next.js Needs | openheptagon',
     description:
       'Specialized React ecosystem services for modern web applications.',
     images: ['/images/services-social.webp'],
@@ -48,8 +48,9 @@ export default function ServicesRoute() {
           Our Services
         </h1>
         <p className="text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto lg:mx-0 text-center lg:text-left">
-          We specialize in modern web development focusing on React ecosystem
-          technologies.
+          Open Heptagon provides IT staffing, custom software development, and
+          technology consulting services, connecting businesses with the right
+          talent and practical technology solutions to meet their needs.
         </p>
       </header>
 

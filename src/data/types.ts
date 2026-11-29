@@ -96,6 +96,13 @@ export interface CompanyValue {
   description: string;
 }
 
+export interface ManagementTeam {
+  name: string;
+  role: string;
+  image: string;
+  linkedin: string;
+  email: string;
+}
 export interface SiteMapRoute {
   path: string;
   priority: number;
@@ -108,4 +115,15 @@ export interface SiteMapRoute {
     | 'yearly'
     | 'never';
   lastModified?: string;
+}
+export interface Career {
+  id: string;
+  title: string;
+  department: string;
+  employmentType: string;
+  workMode: string;
+  location: string;
+  description: string;
+  requirements: string[];
+  applyUrl?: string;
 }

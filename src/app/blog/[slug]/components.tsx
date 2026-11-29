@@ -192,7 +192,7 @@ export const BlogHeader = ({
         <DateDisplay date={publishedAt} />
         <ShareButton
           title={title}
-          url={`https://sanfordev.com/blog/${slug}`}
+          url={`https://openheptagon.com/blog/${slug}`}
           description={summary}
           className="ml-auto md:ml-0"
         />

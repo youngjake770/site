@@ -2,8 +2,8 @@ import { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'SANFORDEV Consulting',
-    short_name: 'SANFORDEV',
+    name: 'openheptagon Consulting',
+    short_name: 'openheptagon',
     description: 'Expert React ecosystem development services',
     start_url: '/',
     display: 'standalone',

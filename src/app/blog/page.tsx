@@ -12,7 +12,7 @@ import { Post } from './types';
 
 // Metadata configuration
 export const metadata = {
-  title: 'Blog | SANFORDEV',
+  title: 'Blog | openheptagon',
   description:
     'Explore our blog for insights on React, Next.js, and TypeScript development.',
   alternates: {
@@ -20,27 +20,27 @@ export const metadata = {
   },
   keywords: [
     'Blog on React, Next.js, and TypeScript development',
-    'SANFORDEV Consulting articles and tutorials',
+    'openheptagon Consulting articles and tutorials',
     'Website development insights and best practices',
     'JavaScript and TypeScript programming blog',
   ],
   openGraph: {
-    title: 'Blog | SANFORDEV',
+    title: 'Blog | openheptagon',
     description:
       'Explore our blog for insights on React, Next.js, and TypeScript development.',
-    url: 'https://sanfordev.com/blog',
+    url: 'https://openheptagon.com/blog',
     images: [
       {
         url: '/images/blog-social.webp',
         width: 1200,
         height: 630,
-        alt: 'SANFORDEV Blog',
+        alt: 'openheptagon Blog',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Blog | SANFORDEV Consulting',
+    title: 'Blog | openheptagon Consulting',
     description:
       'Explore our blog for insights on React, Next.js, and TypeScript development.',
     images: ['/images/blog-social.webp'],

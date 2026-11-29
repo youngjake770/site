@@ -178,11 +178,11 @@ export const BlogEngagementSection = () => {
     <section className="bg-white dark:bg-slate-800 rounded-xl p-6 flex flex-col gap-6">
       <h2 className="text-2xl font-bold">Enjoying Our Insights?</h2>
       <p className="text-lg">
-        Our blog delves into the latest in web development, cutting-edge design
-        strategies, and all things tech. We strive to offer you deep insights,
-        practical tips, and real-life stories from the digital world. If you
-        find value in our content, imagine what we could achieve by
-        collaborating on your next project.
+        We share ideas, industry perspectives, and practical insights on IT
+        talent, software development, and business technology. Our goal is to
+        help you explore new possibilities, understand emerging trends, and
+        discover better ways to connect people, technology, and opportunities.
+        Have a topic in mind? We'd love to hear from you.
       </p>
       <div className="flex flex-col sm:flex-row gap-4">
         <Link
@@ -214,8 +214,8 @@ export const BlogHero = ({}) => {
     <header>
       <div className="relative h-64 sm:h-72 md:h-80 rounded-lg overflow-hidden shadow-lg">
         <Image
-          src="/images/pic11.webp"
-          alt="Modern development workspace"
+          src="/images/open_heptagon_inc_cover.jpg"
+          alt="Insights & Perspectives"
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 66vw, 800px"
           priority
@@ -227,12 +227,13 @@ export const BlogHero = ({}) => {
         />
         <div className="absolute inset-0 bg-gradient-to-br from-sky/40 to-indigo/30 dark:from-sky/50 dark:to-indigo/40 flex flex-col items-center justify-center text-center px-6">
           <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4 drop-shadow-lg">
-            Our Blog
+            Insights & Perspectives
           </h1>
           <p className="text-sm md:text-lg max-w-2xl mx-auto text-white drop-shadow-lg">
-            Insights, tips, and stories from the world of web development and
-            technology. Join us as we explore the latest trends and innovations
-            in the digital landscape.
+            Explore insights on IT talent, software development, and business
+            technology. Discover ideas, practical perspectives, and emerging
+            trends shaping how people and businesses connect, innovate, and
+            grow.
           </p>
         </div>
       </div>

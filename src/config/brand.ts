@@ -1,12 +1,12 @@
 export const brand = {
   name: {
-    full: 'SANFORDEV Consulting',
-    short: 'SANFORDEV',
-    prefix: 'SANFOR',
-    suffix: 'DEV',
+    full: 'Open Heptagon, Inc',
+    short: 'OHI',
+    prefix: 'Open Heptagon',
+    suffix: 'Inc.',
   },
   images: {
-    logo: 'emblem',
+    logo: 'company-logo-transparent-preserved-line-colors.png',
     sizes: {
       sm: { width: 40, height: 40 },
       md: { width: 48, height: 48 },

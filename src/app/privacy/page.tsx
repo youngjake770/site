@@ -9,32 +9,32 @@ const PrivacyContent = dynamic(() => import('./components/PrivacyContent'));
 
 // Metadata configuration
 export const metadata = {
-  title: 'Privacy Policy | SANFORDEV',
+  title: 'Privacy Policy | openheptagon',
   description:
     'Your privacy is important to us. Read our privacy policy to understand how we handle your data.',
   alternates: {
     canonical: '/privacy',
   },
   keywords: [
-    'User privacy policy, rights, compliance, and data protection for the SANFORDEV Consulting website',
+    'User privacy policy, rights, compliance, and data protection for the openheptagon Consulting website',
   ],
   openGraph: {
-    title: 'Privacy Policy | SANFORDEV',
+    title: 'Privacy Policy | openheptagon',
     description:
       'Your privacy is important to us. Read our privacy policy to understand how we handle your data.',
-    url: 'https://sanfordev.com/privacy',
+    url: 'https://openheptagon.com/privacy',
     images: [
       {
         url: '/images/social-card.webp',
         width: 1200,
         height: 630,
-        alt: 'SANFORDEV Consulting Privacy Policy',
+        alt: 'openheptagon Consulting Privacy Policy',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Privacy Policy | SANFORDEV Consulting',
+    title: 'Privacy Policy | openheptagon Consulting',
     description:
       'Your privacy is important to us. Read our privacy policy to understand how we handle your data.',
     images: ['/images/social-card.webp'],
@@ -72,14 +72,15 @@ export default function PrivacyPolicyRoute() {
           </h1>
 
           <p className="text-xl text-slate-600 dark:text-frost/80 max-w-2xl mx-auto">
-            At SANFORDEV Consulting, we take your privacy seriously. Our
-            approach is rooted in genuine care and thoughtful
-            cultivation—ensuring every aspect of your data is protected with the
-            same attention you'd give to a cherished garden.
+            At Open Heptagon, Inc., we believe trust begins with respect for
+            your privacy. We are committed to handling your personal information
+            with care, transparency, and responsibility, ensuring that your
+            information is treated with the attention and protection it
+            deserves.
           </p>
 
           <div className="text-sm text-slate-500 dark:text-slate-400 mt-2">
-            Last Updated: April 22, 2025
+            Last Updated: November 23, 2026
           </div>
         </div>
       </div>

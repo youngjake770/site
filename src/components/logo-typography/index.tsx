@@ -61,16 +61,7 @@ export default function LogoTypography({
           <>
             {brand.name.prefix}
             <span className={cn(colorClasses.sky, sharedClasses, className)}>
-              <strong>{brand.name.suffix}</strong>
-            </span>
-          </>
-        );
-      case 'split':
-        return (
-          <>
-            {brand.name.prefix}
-            <span className={cn(colorClasses.sky, sharedClasses, className)}>
-              <strong>{brand.name.suffix}</strong>
+              <strong>&nbsp;{brand.name.suffix}</strong>
             </span>
           </>
         );

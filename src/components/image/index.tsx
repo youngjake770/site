@@ -2,12 +2,15 @@ import Image, { ImageProps } from 'next/image';
 import { useState, forwardRef } from 'react';
 
 export interface ImageWithFallbackProps extends Omit<ImageProps, 'alt'> {
-  alt: string; // Make alt required
+  alt: string;
   fallbackSrc?: string;
 }
 
 const ImageWithFallback = forwardRef<HTMLImageElement, ImageWithFallbackProps>(
-  ({ alt, src, fallbackSrc = '/images/pic05.webp', ...rest }, ref) => {
+  (
+    { alt, src, fallbackSrc = '/images/pic05.webp', className, ...rest },
+    ref
+  ) => {
     const [imgSrc, setImgSrc] = useState(src);
 
     return (
@@ -15,9 +18,8 @@ const ImageWithFallback = forwardRef<HTMLImageElement, ImageWithFallbackProps>(
         ref={ref}
         src={imgSrc}
         alt={alt}
-        onError={() => {
-          setImgSrc(fallbackSrc);
-        }}
+        onError={() => setImgSrc(fallbackSrc)}
+        className={`transition-transform duration-500 ease-in-out hover:scale-110 ${className ?? ''}`}
         {...rest}
       />
     );

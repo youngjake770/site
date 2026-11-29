@@ -32,7 +32,7 @@
   NEXT_TELEMETRY_DISABLED = "1"
   NODE_VERSION = "20.19.0"
   NPM_VERSION = "10.9.2"
-  NEXT_PUBLIC_SITE_URL = "https://sanfordev.com"
+  NEXT_PUBLIC_SITE_URL = "https://openheptagon.com"
   NODE_OPTIONS = "--max-old-space-size=4096"
 
 # Development settings
@@ -74,44 +74,44 @@
 
 # Primary domain redirects
 [[redirects]]
-  from = "https://www.sanfordev.io/*"
-  to = "https://sanfordev.com/:splat"
+  from = "https://www.openheptagon.io/*"
+  to = "https://openheptagon.com/:splat"
   status = 301
   force = true
 
 [[redirects]]
-  from = "https://sanfordev.io/*"
-  to = "https://sanfordev.com/:splat"
+  from = "https://openheptagon.io/*"
+  to = "https://openheptagon.com/:splat"
   status = 301
   force = true
 
 [[redirects]]
-  from = "https://www.sanfordev.com/*"
-  to = "https://sanfordev.com/:splat"
+  from = "https://www.openheptagon.com/*"
+  to = "https://openheptagon.com/:splat"
   status = 301
   force = true
 
 [[redirects]]
-  from = "https://www.sanfordev.net/*"
-  to = "https://sanfordev.com/:splat"
+  from = "https://www.openheptagon.net/*"
+  to = "https://openheptagon.com/:splat"
   status = 301
   force = true
 
 [[redirects]]
-  from = "https://sanfordev.net/*"
-  to = "https://sanfordev.com/:splat"
+  from = "https://openheptagon.net/*"
+  to = "https://openheptagon.com/:splat"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.devsouth.us/*"
-  to = "https://sanfordev.com/:splat"
+  to = "https://openheptagon.com/:splat"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://devsouth.us/*"
-  to = "https://sanfordev.com/:splat"
+  to = "https://openheptagon.com/:splat"
   status = 301
   force = true
 

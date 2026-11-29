@@ -4,6 +4,7 @@ import { Icon } from '@ui/icon';
 import { Link } from '@ui/link';
 import { useEffect, useState } from 'react';
 import PageWrapper from '@/components/PageWrapper';
+import Image from 'next/image';
 
 export default function NotFound() {
   const [mounted, setMounted] = useState(false);
@@ -29,12 +30,20 @@ export default function NotFound() {
     <PageWrapper>
       <div className="min-h-[60vh] flex items-center justify-center p-4">
         <div className="text-center max-w-xl">
-          <div className="mb-8 flex justify-center text-9xl">🌻</div>
+          <div className="mb-8 flex justify-center">
+            <Image
+              src="/images/404.png"
+              alt="Magnifying Glass"
+              width={160}
+              height={160}
+              className="object-contain"
+            />
+          </div>
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
             404 - Page Not Found
           </h1>
           <p className="text-base leading-relaxed mb-8">
-            Whoops! It seems you've wandered off the beaten path. Not all who
+            Oops! It seems you've wandered off the beaten path. Not all who
             wander are lost—sometimes you make a happy little accident and
             stumble upon unexpected beauty. Let's get you back home.
           </p>

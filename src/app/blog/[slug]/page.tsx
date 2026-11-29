@@ -36,10 +36,10 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
   }
 
   return {
-    title: `${post.title} | SANFORDEV Blog`,
+    title: `${post.title} | openheptagon Blog`,
     description: post.summary,
     keywords: [
-      'SANFORDEV Consulting web development programming blogs, articles, insights, best practices, and tutorials',
+      'openheptagon Consulting web development programming blogs, articles, insights, best practices, and tutorials',
       post.title,
       post.tags
         ? post.tags.join(', ')
@@ -58,8 +58,8 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
           alt: post.title,
         },
       ],
-      url: `https://sanfordev.com/blog/${post.slug}`,
-      siteName: 'SANFORDEV Blog',
+      url: `https://openheptagon.com/blog/${post.slug}`,
+      siteName: 'openheptagon Blog',
       locale: 'en_US',
     },
     twitter: {
@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
       title: post.title,
       description: post.summary,
       images: [post.image || '/images/blog-social.webp'],
-      creator: '@sanfordev32857',
+      creator: '@openheptagon32857',
     },
   };
 }

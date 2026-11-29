@@ -7,35 +7,35 @@ export const revalidate = 3600; // Revalidate every hour
 
 // Metadata for the contact page
 export const metadata = {
-  title: 'Contact Us | SANFORDEV',
+  title: 'Contact Us | openheptagon',
   description:
     'Get in touch with us for expert React, Next.js, and TypeScript development services.',
   alternates: {
     canonical: '/contact',
   },
   keywords: [
-    'Contact SANFORDEV Consulting',
+    'Contact openheptagon Consulting',
     'React development services inquiry',
     'Next.js consulting contact',
     'TypeScript development questions',
   ],
   openGraph: {
-    title: 'Contact Us | SANFORDEV',
+    title: 'Contact Us | openheptagon',
     description:
       'Get in touch with us for expert React, Next.js, and TypeScript development services.',
-    url: 'https://sanfordev.com/contact',
+    url: 'https://openheptagon.com/contact',
     images: [
       {
         url: '/images/contact-social.webp',
         width: 1200,
         height: 630,
-        alt: 'Contact SANFORDEV Consulting',
+        alt: 'Contact openheptagon Consulting',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contact Us | SANFORDEV Consulting',
+    title: 'Contact Us | openheptagon Consulting',
     description:
       'Get in touch with us for expert React, Next.js, and TypeScript development services.',
     images: ['/images/contact-social.webp'],

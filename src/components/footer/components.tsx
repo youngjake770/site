@@ -3,15 +3,16 @@
 import { cn } from '@/lib/utils';
 import { Link } from '@ui/link';
 import { companySocialLinks, quickLinks } from '@/data';
-
+import { Link as LinkIcon } from 'lucide-react';
 import { Icon, IconName } from '../ui/icon';
-import { CldImage } from 'next-cloudinary';
+import Image from 'next/image';
 
 export function QuickLinks({ showHeading = false }) {
   return (
     <div className={cn('w-full', showHeading ? 'mb-6' : 'mb-0')}>
       {showHeading && (
-        <h3 className="text-slate-800 dark:text-frost text-xl font-semibold mb-6 text-center md:text-left">
+        <h3 className="flex items-center gap-2 text-slate-800 dark:text-frost text-xl font-semibold mb-6 text-center md:text-left">
+          <LinkIcon size={20} className="shrink-0" />
           Quick Links
         </h3>
       )}
@@ -111,21 +112,21 @@ export function Contact() {
         Contact Us
       </h3>
       <div className="space-y-5 flex flex-col items-center md:items-start">
-        <ContactItem icon="Mail" href="mailto:hey@sanfor.dev">
-          hey@sanfor.dev
+        <ContactItem icon="Mail" href="mailto:support@openheptagon.com">
+          support@openheptagon.com
         </ContactItem>
-        <ContactItem icon="Phone" href="tel:+16623126815">
-          +1 (662) 312-6815
+        <ContactItem icon="Phone" href="tel:+16502603527">
+          +1 (650) 260 3527
         </ContactItem>
         <ContactItem
           icon="MapPin"
-          href="https://www.google.com/maps/place/110+Lake+Forest+Ln,+Clinton,+MS+39056"
+          href="https://www.google.com/maps/search/?api=1&query=1900+Camden+Avenue%2C+Suite+101%2C+San+Jose%2C+CA"
           showExternalIcon={false}
         >
           <address className="text-slate-600 dark:text-frost/80 not-italic">
-            110 Lake Forest Ln
+            1900 Camden Avenue, Suite 101
             <br />
-            Clinton, MS 39056
+            San Jose, CA
           </address>
         </ContactItem>
       </div>
@@ -139,23 +140,30 @@ export function CompanyInfo() {
   return (
     <div className="text-center lg:text-left ">
       <div className="flex items-center justify-center lg:justify-start gap-3">
-        <CldImage
-          src="atom"
-          alt="SANFORDEV Logo"
+        <Image
+          src="/logos/company-logo-transparent-preserved-line-colors.png"
+          alt="openheptagon Logo"
           width={52}
           height={52}
           className="rounded-full"
         />
-        <h3 className="text-slate-800 dark:text-frost text-xl font-semibold mb-6">
-          About SANFORDEV
+        <h3 className="text-slate-800 dark:text-frost text-xl font-semibold mb-3 mt-3">
+          About Open Heptacon, Inc.
         </h3>
       </div>
+
       <p className="text-slate-600 dark:text-frost/80 mb-5">
-        We build modern web applications with a focus on React, Next.js, and the
-        broader JavaScript ecosystem. Our mission is to make the web more
-        accessible, performant, and delightful.
+        We connect businesses with qualified professionals and deliver software
+        development, technology consulting, and tailored IT solutions to help
+        organizations grow and succeed.
       </p>
-      <SocialLinks />
+
+      <div className="inline-flex items-baseline gap-3 rounded-lg w-full justify-around px-4 py-2">
+        <h4 className="text-base font-bold text-slate-800 dark:text-frost">
+          Visit our LinkedIn
+        </h4>
+        <SocialLinks />
+      </div>
     </div>
   );
 }
@@ -194,10 +202,10 @@ export function Copyright({ currentYear }: { currentYear: number }) {
         'mt-12 pt-8 pb-8'
       )}
     >
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
+      <div className="flex flex-col items-center lg:flex-row items-center justify-between gap-4">
         <div className="flex flex-col items-center sm:items-start sm:flex-row gap-2">
           <p className="text-sm text-slate-600 dark:text-frost/80 flex items-center">
-            &copy; {currentYear} SANFORDEV Consulting. All rights reserved.
+            &copy; {currentYear} Open Heptacon, Inc. All rights reserved.
           </p>
           <Link
             href="/privacy"
@@ -228,7 +236,7 @@ function MadeWithLove() {
       <span className="inline-flex items-center mx-1">
         <Icon name="Heart" className="w-4 h-4 text-red-500 fill-current" />
       </span>
-      in Mississippi
+      by Open Heptagon Team
     </div>
   );
 }

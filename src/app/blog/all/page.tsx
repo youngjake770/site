@@ -6,7 +6,7 @@ import { Shimmer } from '@ui/shimmer';
 import { BlogLibraryCard, BlogLibraryHero } from './components';
 
 export const metadata = {
-  title: 'Blog Library | SANFORDEV',
+  title: 'Blog Library | Open Heptagon, Inc',
   description:
     'Explore our blog library for insights on React, Next.js, and TypeScript development.',
   alternates: {
@@ -14,27 +14,27 @@ export const metadata = {
   },
   keywords: [
     'Blog library on React, Next.js, and TypeScript development',
-    'SANFORDEV Consulting articles and tutorials',
+    'Open Heptagon Consulting articles and tutorials',
     'Website development insights and best practices',
     'JavaScript and TypeScript programming blog',
   ],
   openGraph: {
-    title: 'Blog Library | SANFORDEV',
+    title: 'Blog Library | Open Heptagon, Inc',
     description:
       'Explore our blog library for insights on React, Next.js, and TypeScript development.',
-    url: 'https://sanfordev.com/blog/all',
+    url: 'https://openheptagon.com/blog/all',
     images: [
       {
         url: '/images/blog-social.webp',
         width: 1200,
         height: 630,
-        alt: 'SANFORDEV Blog Library',
+        alt: 'openheptagon Blog Library',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Blog Library | SANFORDEV Consulting',
+    title: 'Blog Library | Open Heptagon, Inc Consulting',
     description:
       'Explore our blog library for insights on React, Next.js, and TypeScript development.',
     images: ['/images/blog-social.webp'],

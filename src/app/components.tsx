@@ -18,25 +18,25 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Pill } from '@/components/Pill';
+import Image from 'next/image';
 
 export const HeroSection = () => (
   <section data-testid="hero-section">
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
       <div className="order-2 lg:order-1">
-        <Pill className="gap-2 px-4 py-2 mb-4">
+        {/* <Pill className="gap-2 px-4 py-2 mb-4">
           <Icon name="Code" className="w-4 h-4" />
           <span className="text-sm">React & Next.js Specialists</span>
-        </Pill>
+        </Pill> */}
 
         <h1 className="text-display font-display text-foreground max-w-lg mb-6">
-          Digital Solutions You Can Grow With
+          Open Possibilities.
         </h1>
 
         <p className="text-lg max-w-lg mb-8">
-          At SANFORDEV, we view tech solutions as if we're carefully and
-          methodically nurturing a well-tended garden. We combine modern React
-          expertise with a grounded, relationship-focused approach—helping your
-          digital ideas grow.
+          Technology. Talent. Business Growth. Open Heptagon helps businesses
+          move forward through technology consulting, software development, and
+          talent solutions.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4">
@@ -44,7 +44,7 @@ export const HeroSection = () => (
             href="/contact"
             variant="cta"
             size="lg"
-            aria-label="Get Started with SANFORDEV"
+            aria-label="Get Started with Open Heptagon"
           >
             Get Started
             <Icon name="ArrowRight" className="w-4 h-4 ml-2" />
@@ -53,28 +53,25 @@ export const HeroSection = () => (
             href="/portfolio"
             variant="outline"
             size="lg"
-            aria-label="View SANFORDEV's Case Studies"
+            aria-label="View Open Heptagon's Case Studies"
           >
-            View Our Case Studies
+            View Our Products
           </Link>
         </div>
       </div>
 
       <div className="order-1 lg:order-2">
-        <div className="relative h-64 sm:h-80 lg:h-96 rounded-2xl overflow-hidden shadow-xl">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/80 to-secondary/20" />
+        <div className="group relative h-64 sm:h-80 lg:h-96 rounded-2xl overflow-hidden shadow-xl">
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/80 to-secondary/20 " />
+
           <Suspense fallback={<Shimmer height="full" />}>
-            <CldImage
-              src="https://res.cloudinary.com/dsj2nt26p/image/upload/v1744268233/emblem.png"
-              alt="Emblem"
-              className="object-cover"
-              placeholder="blur"
-              blurDataURL={generateBlurPlaceholder(400, 300)}
-              loading="eager"
-              priority
+            <Image
+              src="/images/Shot%202%20keyframe.png"
+              alt="Xavier's Introduction Speech"
               fill
-              gradientFade
+              priority
               sizes={defaultImageSizes}
+              className="object-cover opacity-50 blur-md scale-105 transition-all duration-500 ease-out group-hover:blur-none group-hover:scale-125 group-hover:opacity-100"
             />
           </Suspense>
         </div>
@@ -88,12 +85,11 @@ export const FeaturesSection = () => (
     <div className="w-full">
       <div className="text-center mb-12">
         <h2 className="text-2xl font-title text-foreground mb-4">
-          Cultivated Digital Solutions
+          Business needs. Practical solutions.
         </h2>
         <p className="text-lg  max-w-3xl mx-auto">
-          We nurture each project with the dedicated care of a well-tended
-          orchard—melding React expertise with creativity and a genuine
-          commitment to our partners.
+          We bring technology services and talent solutions together to support
+          business goals.
         </p>
       </div>
 
@@ -150,7 +146,7 @@ export const CallToActionSection = () => (
           href="/contact"
           size="lg"
           variant="primary"
-          aria-label='"Get Started with SANFORDEV">'
+          aria-label='"Get Started with Open Heptagon">'
         >
           Get in Touch
         </Link>
@@ -158,7 +154,7 @@ export const CallToActionSection = () => (
           href="/portfolio"
           variant="outline"
           size="lg"
-          aria-label="View SANFORDEV's Case Studies"
+          aria-label="View Open Heptagon's Case Studies"
         >
           View Our Case Studies
         </Link>
@@ -178,12 +174,19 @@ export function ProjectShowcase() {
         </CardTitle>
         <CardDescription>
           <p className="mb-4">
-            Discover projects where care meets code—a fusion of React expertise
-            and a down-to-earth approach.
+            A closer look at the solutions we build and the challenges we help
+            solve
           </p>
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
+        {/* <ImageCard
+          title="Global Talent Matching"
+          description="A recruitment platform connecting qualified professionals with businesses through a streamlined talent-matching process."
+          image="/images/global-talent.png"
+          tags={['IT Staffing', 'Technology']}
+          link="/portfolio/global-talent-matching"
+        /> */}
         <ImageCard
           title="Fourth Party"
           description="An innovative platform designed to simplify mediation with clarity and purpose."
@@ -261,15 +264,14 @@ export function ValueProposition() {
     <div className="space-y-8">
       <div>
         <h2 className="text-2xl font-title text-foreground mb-4">
-          Why SANFORDEV?
+          Why Open Heptagon?
         </h2>
 
         <p className="text-lg mb-8">
-          Imagine the care and commitment of a meticulously nurtured
-          garden—every component grown with patience, passion, and precision. At
-          SANFORDEV, we bring that ethos to digital work, crafting solutions in
-          a carefully cultivated partnership between innovation and genuine
-          collaboration. Let's grow digital greatness together.
+          We bring people, technology, and opportunities together to help
+          businesses move forward. Our approach is built on meaningful
+          connections, practical solutions, and a commitment to delivering
+          value.
         </p>
       </div>
 
@@ -288,18 +290,18 @@ export function ValueProposition() {
         </CardHeader>
         <CardContent>
           <p className="text-body">
-            We focus on truly understanding your business goals. Our process is
-            about connecting on a personal level—the same way you'd tend a
-            fruitful blueberry orchard. By blending hands-on React expertise
-            with meticulous design and back-end precision, we create digital
-            solutions that feel naturally right.
+            We take a people-first, solution-driven approach to connecting
+            talent, technology, and business needs. By understanding each
+            client's goals, identifying the right capabilities, and building
+            meaningful partnerships, we turn challenges into practical solutions
+            and opportunities for growth.
           </p>
         </CardContent>
         <CardFooter>
           <Link
             href="/services"
             variant="inlineLink"
-            aria-label="Discover SANFORDEV's Process"
+            aria-label="Discover Open Heptagon's Process"
           >
             Discover our process
           </Link>
@@ -309,10 +311,10 @@ export function ValueProposition() {
       <Card className="border-l-8 border-l-sky">
         <CardContent className="py-6 flex flex-col items-end gap-8">
           <blockquote className="text-slate-700 dark:text-slate-200 italic">
-            "SANFORDEV helped us create a platform from ideation that not only
-            looks great but also helped us earn our first revenue generating
-            clients. Their attention to detail and commitment to our vision made
-            all the difference."
+            "Open Heptagon helped us create a platform from ideation that not
+            only looks great but also helped us earn our first revenue
+            generating clients. Their attention to detail and commitment to our
+            vision made all the difference."
           </blockquote>
 
           <cite
@@ -322,6 +324,50 @@ export function ValueProposition() {
             <span className="font-medium">Melissa Brogdan</span>
             <span className="hidden sm:block">|</span>
             <span className="text-sm">Co-Owner, Fourth Party</span>
+          </cite>
+        </CardContent>
+      </Card>
+
+      <Card className="border-l-8 border-l-sky">
+        <CardContent className="py-6 flex flex-col items-end gap-8">
+          <blockquote className="text-slate-700 dark:text-slate-200 italic">
+            "The collaboration at GiveCamp Memphis helped us move an important
+            website project forward in a short amount of time. The team's
+            dedication, technical skills, and willingness to contribute made a
+            meaningful difference to our organization and its mission."
+          </blockquote>
+
+          <cite
+            className="flex flex-col sm:flex-row items-center gap-2 text-primary"
+            aria-label="Room in the Inn Memphis project representative"
+          >
+            <span className="font-medium">Lisa Anderson</span>
+            <span className="hidden sm:block">|</span>
+            <span className="text-sm">
+              Founder & CEO, Room in the Inn - Memphis
+            </span>
+          </cite>
+        </CardContent>
+      </Card>
+
+      <Card className="border-l-8 border-l-sky">
+        <CardContent className="py-6 flex flex-col items-end gap-8">
+          <blockquote className="text-slate-700 dark:text-slate-200 italic">
+            "Open Heptagon supported me throughout the hiring process and helped
+            me find an opportunity that matched my skills and career goals.
+            Their guidance and communication made the experience smooth and
+            encouraging."
+          </blockquote>
+
+          <cite
+            className="flex flex-col sm:flex-row items-center gap-2 text-primary"
+            aria-label="Melissa Brogdan, Co-Owner of Fourth Party"
+          >
+            <span className="font-medium">Michael Anderson</span>
+            <span className="hidden sm:block">|</span>
+            <span className="text-sm">
+              Software Engineer, Everwell Medical Technologies, Inc.
+            </span>
           </cite>
         </CardContent>
       </Card>
@@ -335,10 +381,10 @@ export const BlogHighlightSection = () => (
       <div className="lg:col-span-5 w-full">
         <div className="sticky top-24">
           <Card>
-            <CardMediaContent className="h-64 mb-6">
+            <CardMediaContent className="h-64 mb-6 rounded-t-lg overflow-hidden">
               <CardMedia
-                src="/images/pic16.webp"
-                alt=""
+                src="/images/blog%20introduction.png"
+                alt="blog"
                 fill
                 sizes="(max-width: 768px) 100vw, 400px"
                 placeholder="blur"
@@ -348,16 +394,15 @@ export const BlogHighlightSection = () => (
             </CardMediaContent>
             <CardHeader>
               <CardTitle>
-                <h2 className="text-2xl">Fresh Insights & Stories</h2>
+                <h2 className="text-2xl">Technology & Business Insights</h2>
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-lg">
-                Dive into our carefully cultivated collection of articles—where
-                we share practical wisdom, emerging trends, and real experiences
-                from our journey in modern web development. Like tending to a
-                garden, we nurture each article with careful attention and
-                genuine care.
+                Discover fresh perspectives on IT consulting, software
+                development, digital transformation, and the technologies
+                shaping modern businesses. Explore ideas and practical knowledge
+                that connect technology with real business opportunities.
               </p>
             </CardContent>
             <CardFooter>
@@ -365,7 +410,7 @@ export const BlogHighlightSection = () => (
                 href="/blog"
                 size="lg"
                 className="inline-flex items-center w-full"
-                aria-label="Explore SANFORDEV's Blog"
+                aria-label="Explore openheptagon's Blog"
               >
                 Explore Our Blog
                 <Icon name="ArrowRight" className="w-4 h-4 ml-2" />
@@ -379,20 +424,32 @@ export const BlogHighlightSection = () => (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
             <ImageCard
-              title="Framer Motion Animations"
-              description="Learn how we create smooth, performant animations that enhance user experience without compromising load times."
-              image="/blog/framer-motion-animations.webp"
-              tags={['Performance', 'Animation', 'React']}
+              title="Talent Has No Borders"
+              description="A compelling article about global talent, geographical barriers, and why companies should look beyond their local markets."
+              image="/blog/blog_talent-without-borders.png"
+              tags={[
+                'Global Talent',
+                'IT Recruitment',
+                'Remote Work',
+                'Talent Acquisition',
+                'Career Opportunities',
+              ]}
               link="/blog/framer-motion-animations"
             />
           </div>
 
           <div>
             <ImageCard
-              title="Tailwind Best Practices"
-              description="Discover our approach to building maintainable, scalable CSS with Tailwind in modern React applications."
-              image="/blog/tailwind-best-practices.webp"
-              tags={['CSS', 'Design', 'Tailwind']}
+              title="Beyond the Code"
+              description="An article explaining why successful software development starts with understanding business needs, not simply writing code."
+              image="/blog/blog_beyond-the-code.png"
+              tags={[
+                'Software Development',
+                'Business Technology',
+                'Digital Solutions',
+                'IT Consulting',
+                'Software Engineering',
+              ]}
               link="/blog/tailwind-best-practices"
             />
           </div>
@@ -409,15 +466,9 @@ export const BlogHighlightSection = () => (
                   name="CheckCircle"
                   className="w-5 h-5 text-sky dark:text-indigo"
                 />
-                <span>Practical insights from real-world React projects</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Icon
-                  name="CheckCircle"
-                  className="w-5 h-5 text-sky dark:text-indigo"
-                />
                 <span>
-                  Performance optimization techniques & best practices
+                  Learn about industry trends, technology, and career
+                  opportunities
                 </span>
               </li>
               <li className="flex items-center gap-2">
@@ -425,7 +476,20 @@ export const BlogHighlightSection = () => (
                   name="CheckCircle"
                   className="w-5 h-5 text-sky dark:text-indigo"
                 />
-                <span>Modern development approaches & emerging trends</span>
+                <span>
+                  Explore innovative solutions and approaches to real-world
+                  challenges
+                </span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Icon
+                  name="CheckCircle"
+                  className="w-5 h-5 text-sky dark:text-indigo"
+                />
+                <span>
+                  Make informed decisions and prepare for what's next in
+                  business and technology
+                </span>
               </li>
             </ul>
           </CardContent>

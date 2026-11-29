@@ -6,36 +6,36 @@ import { TableOfContents, LegalSection, LegalSections } from './components';
 export const revalidate = 3600; // cache for 1 hour
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | SANFORDEV',
+  title: 'Terms of Service | openheptagon',
   description:
-    "These Terms of Service (“Legal Terms”) govern your access to and use of SANFORDEV's website and services. Last updated April 22, 2025.",
+    "These Terms of Service (“Legal Terms”) govern your access to and use of openheptagon's website and services. Last updated April 22, 2025.",
   alternates: { canonical: '/terms-of-service' },
   keywords: [
-    'Terms of Service for SANFORDEV Consulting',
-    'Legal Terms and Conditions for SANFORDEV',
-    'User Agreement for SANFORDEV Services',
-    'Privacy Policy and Legal Disclaimer for SANFORDEV',
-    'User Responsibilities and Conduct on SANFORDEV',
+    'Terms of Service for openheptagon Consulting',
+    'Legal Terms and Conditions for openheptagon',
+    'User Agreement for openheptagon Services',
+    'Privacy Policy and Legal Disclaimer for openheptagon',
+    'User Responsibilities and Conduct on openheptagon',
   ],
   openGraph: {
-    title: 'Terms of Service | SANFORDEV',
+    title: 'Terms of Service | openheptagon',
     description:
-      "These Terms of Service govern your access to and use of SANFORDEV's website and services. Last updated April 22, 2025.",
-    url: 'https://sanfordev.com/terms',
+      "These Terms of Service govern your access to and use of openheptagon's website and services. Last updated April 22, 2025.",
+    url: 'https://openheptagon.com/terms',
     images: [
       {
         url: '/images/social-card.webp',
         width: 1200,
         height: 630,
-        alt: 'SANFORDEV Terms of Service',
+        alt: 'openheptagon Terms of Service',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Terms of Service | SANFORDEV',
+    title: 'Terms of Service | openheptagon',
     description:
-      'These Terms of Service govern your access to and use of SANFORDEV’s website and services. Last updated April 22, 2025.',
+      'These Terms of Service govern your access to and use of openheptagon’s website and services. Last updated April 22, 2025.',
     images: ['/images/social-card.webp'],
   },
   robots: {
@@ -80,7 +80,7 @@ export default function TermsOfService() {
               <dt>
                 <strong>"We," "us," "our"</strong>
               </dt>
-              <dd>SANFORDEV Consulting LLC and its affiliates.</dd>
+              <dd>openheptagon Consulting LLC and its affiliates.</dd>
 
               {/* Services & Data */}
               <dt>
@@ -108,8 +108,8 @@ export default function TermsOfService() {
                 <strong>"Third-Party Content"</strong>
               </dt>
               <dd>
-                Content not created or owned by SANFORDEV, including items from
-                other users or third-party websites.
+                Content not created or owned by openheptagon, including items
+                from other users or third-party websites.
               </dd>
 
               <dt>
@@ -204,13 +204,13 @@ export default function TermsOfService() {
           <LegalSection id="introduction" title="Introduction">
             <p>
               These Terms of Service ("Legal Terms") form a binding agreement
-              between you and SANFORDEV Consulting LLC. Our office is at 110
+              between you and openheptagon Consulting LLC. Our office is at 110
               Lake Forest Ln, Clinton, MS 39056, USA.
             </p>
             <p>
               By using our website (
-              <Link href="https://www.sanfordev.com" variant="inlineLink">
-                sanfordev.com
+              <Link href="https://www.openheptagon.com" variant="inlineLink">
+                openheptagon.com
               </Link>
               ) and Services, you accept these Legal Terms.
             </p>
@@ -234,8 +234,8 @@ export default function TermsOfService() {
 
           <LegalSection id="services" title="Our Services">
             <p>
-              SANFORDEV provides technical consulting, software development, and
-              web-based solutions built on React, Next.js, and related
+              openheptagon provides technical consulting, software development,
+              and web-based solutions built on React, Next.js, and related
               technologies. We strive to make the web more accessible,
               performant, and delightful.
             </p>
@@ -370,8 +370,8 @@ export default function TermsOfService() {
           <LegalSection id="ip" title="Intellectual Property Rights">
             <p>
               All content, designs, code, trademarks, and logos ("Content") on
-              the Services are owned by SANFORDEV or its licensors. You may not
-              reproduce, distribute, or create derivative works without our
+              the Services are owned by openheptagon or its licensors. You may
+              not reproduce, distribute, or create derivative works without our
               express written permission.
             </p>
           </LegalSection>
@@ -395,14 +395,14 @@ export default function TermsOfService() {
 
           <LegalSection id="liability" title="Limitation of Liability">
             <p>
-              To the maximum extent permitted by law, SANFORDEV and its
+              To the maximum extent permitted by law, openheptagon and its
               affiliates will not be liable for any direct, indirect,
               incidental, special, or consequential damages arising out of or in
               connection with your use of the Services, even if advised of the
               possibility of such damages.
             </p>
             <p>
-              In no event shall SANFORDEV's total liability to you for all
+              In no event shall openheptagon's total liability to you for all
               damages, losses, and causes of action exceed the amount paid by
               you for the Services in the twelve (12) months preceding the
               claim.
@@ -411,8 +411,8 @@ export default function TermsOfService() {
 
           <LegalSection id="indemnification" title="Indemnification">
             <p>
-              You agree to indemnify, defend, and hold harmless SANFORDEV, its
-              officers, directors, managers, employees, and agents from and
+              You agree to indemnify, defend, and hold harmless openheptagon,
+              its officers, directors, managers, employees, and agents from and
               against all claims, damages, losses, liabilities, costs, and
               expenses (including reasonable attorneys' fees) arising from your
               (a) breach of these Terms, (b) violation of any law or rights of a
@@ -431,7 +431,7 @@ export default function TermsOfService() {
           <LegalSection id="warranties" title="Disclaimer of Warranties">
             <p>
               The Services are provided "AS IS" without warranties of any kind.
-              SANFORDEV disclaims all express and implied warranties to the
+              openheptagon disclaims all express and implied warranties to the
               fullest extent permitted by law.
             </p>
             <p>
@@ -510,7 +510,7 @@ export default function TermsOfService() {
             <p>
               If any provision of these Terms is held invalid or unenforceable,
               the remainder will remain in full force and effect. These Terms
-              constitute the entire agreement between you and SANFORDEV
+              constitute the entire agreement between you and openheptagon
               regarding the Services and supersede all prior agreements.
             </p>
           </LegalSection>
@@ -612,7 +612,7 @@ export default function TermsOfService() {
 
           <LegalSection id="final-note" title="Final Note">
             <p>
-              These Legal Terms have been customized for SANFORDEV's specific
+              These Legal Terms have been customized for openheptagon's specific
               needs and services. For questions about these terms or our
               services, please contact us at{' '}
               <Link href="mailto:hey@sanfor.dev" variant="inlineLink">

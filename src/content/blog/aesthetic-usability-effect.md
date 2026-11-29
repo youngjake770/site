@@ -47,7 +47,7 @@ I’m all about creating designs that don’t just function well, but that also 
 
 ## Embracing the Law of Delight
 
-UX isn’t just about making things look neat—it’s about sparking genuine moments of delight. The Law of Delight teaches us that thoughtful micro-interactions, subtle animations, and even clever copy can elevate a mundane digital experience into something truly remarkable. It’s akin to the spirit we infuse into our work at SANFORDEV Consulting—where each project is nurtured with care, just like tending to a well-tended garden that surprises you with hidden blossoms along the way.
+UX isn’t just about making things look neat—it’s about sparking genuine moments of delight. The Law of Delight teaches us that thoughtful micro-interactions, subtle animations, and even clever copy can elevate a mundane digital experience into something truly remarkable. It’s akin to the spirit we infuse into our work at openheptagon Consulting—where each project is nurtured with care, just like tending to a well-tended garden that surprises you with hidden blossoms along the way.
 
 Consider how delightful experiences emerge when design isn’t solely focused on functionality. For example, a clean, straightforward UI can set the stage for engaging interactions that capture the user's senses. Here are three standout examples that embody these principles:
 

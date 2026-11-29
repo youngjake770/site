@@ -147,7 +147,7 @@ export const PortfolioHero = () => (
     <Suspense fallback={<Shimmer width={400} height={300} />}>
       <Image
         src="/images/pic14.webp"
-        alt="SANFORDEV Portfolio"
+        alt="openheptagon Portfolio"
         width={400}
         height={300}
         className="rounded-lg shadow-lg"

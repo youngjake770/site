@@ -1,5 +1,6 @@
 'use client';
 import React, { Suspense, useState, useEffect } from 'react';
+import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { Link } from '../ui/link';
 import { NavLink } from '../ui/nav-link';
@@ -42,12 +43,13 @@ interface MobileNavProps {
 }
 
 const links: { href: string; label: string }[] = [
-  { href: '/', label: 'Welcome' },
-  { href: '/about', label: 'About' },
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About Us' },
   { href: '/services', label: 'Services' },
   { href: '/portfolio', label: 'Case Studies' },
   { href: '/blog', label: 'Blog' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/careers', label: 'Careers' },
+  { href: '/contact', label: 'Contact Us' },
 ];
 
 export function ClientHeader() {
@@ -109,7 +111,7 @@ export function MainNav({ isOpen, setIsOpen }: MobileNavProps) {
         className={cn(
           'fixed top-0 left-0 right-0',
           'z-[100]',
-          'bg-background dark:bg-background', // Changed to solid background
+          ' dark:bg-background', // Changed to solid background
           'border-b border-border',
           'shadow-sm',
           isOpen && 'opacity-0 pointer-events-none'
@@ -151,16 +153,24 @@ export function MainNav({ isOpen, setIsOpen }: MobileNavProps) {
                       <div className="absolute inset-0 rounded-full bg-sky-100 dark:bg-indigo/10" />
 
                       {/* Add Shimmer while image loads */}
-                      <div className="relative w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 lg:w-14 lg:h-14 bg-navy p-2 rounded-full">
+                      <div className="relative w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 lg:w-14 lg:h-14 p-2 rounded-full">
                         <Suspense fallback={<Shimmer height="full" />}>
-                          <CldImage
-                            src="emblem"
-                            alt="SANFORDEV Logo"
+                          {/* <CldImage
+                            src="company-logo-transparent-preserved-line-colors.png"
+                            alt="company Logo"
                             fill
                             sizes={defaultImageSizes}
                             loading="eager"
                             priority
                             className="object-cover"
+                          /> */}
+                          <Image
+                            src="/logos/company-logo-transparent-preserved-line-colors.png"
+                            alt="Company Logo"
+                            fill
+                            sizes={defaultImageSizes}
+                            priority
+                            className="object-contain"
                           />
                         </Suspense>
                       </div>
@@ -176,12 +186,12 @@ export function MainNav({ isOpen, setIsOpen }: MobileNavProps) {
                         ? 'text-primary'
                         : 'text-slate-700 dark:text-frost'
                     )}
-                    aria-label="SANFORDEV CONSULTING"
+                    aria-label="company CONSULTING"
                   >
                     <LogoTypography
                       size="sm"
                       variant="split"
-                      aria-label="SANFORDEV"
+                      aria-label="company"
                     />
                   </div>
                 </Link>

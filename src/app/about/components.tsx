@@ -5,13 +5,13 @@ import { Link } from '@ui/link';
 import { cn } from '@/lib/utils';
 import { Icon } from '@ui/icon';
 import {
+  communityActivities,
   companyValues,
   facts,
+  managementTeam,
   missionStatement,
   socialLinks,
-  volunteerActivities,
 } from '@/data';
-import LogoEmblem from '@/components/logo-emblem';
 import {
   Card,
   CardActions,
@@ -20,6 +20,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { DescriptionCard } from '@/components/DescriptionCard';
+import { Handshake, Linkedin, Mail } from 'lucide-react';
 
 export const AboutSection = () => {
   return (
@@ -31,47 +32,41 @@ export const AboutSection = () => {
       )}
     >
       {/* Hero section with image and icons */}
-      <div className="relative h-64 sm:h-72 md:h-80 lg:h-96 rounded-lg overflow-hidden">
-        <Image
-          src={'/images/pic03.webp'}
-          alt="Modern development workspace"
-          fill
-          className="object-cover"
-          sizes="(max-width: 768px) 100vw, 75vw"
-          priority
-        />
-        <div className="absolute inset-0 flex items-center justify-center gap-6">
-          <div>
-            <Icon
-              name="Code2"
-              className="w-12 h-12 text-white drop-shadow-lg"
-              strokeWidth={1.5}
-            />
-          </div>
-          <div>
-            <Icon
-              name="Brain"
-              className="w-12 h-12 text-white drop-shadow-lg"
-              strokeWidth={1.5}
-            />
-          </div>
-          <div>
-            <Icon
-              name="Rocket"
-              className="w-12 h-12 text-white drop-shadow-lg"
-              strokeWidth={1.5}
-            />
-          </div>
+      <div className="group relative h-64 sm:h-72 md:h-80 lg:h-96 overflow-hidden rounded-lg">
+        <div className="absolute inset-0 opacity-50 blur-[2px] transition-all duration-700 ease-out group-hover:opacity-100 group-hover:blur-none group-hover:scale-150">
+          <Image
+            src="/images/About us-2.png"
+            alt="Modern development workspace"
+            fill
+            sizes="(max-width: 768px) 100vw, 75vw"
+            priority
+            className="object-cover"
+          />
         </div>
       </div>
 
       <div className="mb-10 lg:mb-14">
         <h3 className="text-2xl md:text-3xl font-bold mb-4">📖 Our Story</h3>
-        <p className="text-base leading-relaxed text-slate-700 dark:text-slate-300">
-          Since 2018, SANFORDEV has been on a journey of transforming big ideas
-          into breakthrough digital solutions. We started out partnering with
-          passionate startups and today we collaborate with enterprise
-          leaders—all while keeping our innovative spirit alive.
+        <div className="max-w-3xl space-y-4 text-base leading-relaxed text-slate-700 md:text-lg dark:text-slate-300">
+          <p>
+            Open Heptagon was founded on a simple belief: the right people, the
+            right opportunities, and the right technology can create
+            extraordinary outcomes.
+          </p>
+          <p>
+            From Silicon Valley, we bring together business expertise,
+            technology, and talent to help organizations overcome challenges and
+            discover new possibilities.
+          </p>
+          <p>
+            We believe meaningful progress begins with meaningful connections.
+            That&apos;s why we bring different capabilities and perspectives
+            together to help businesses and people move forward.
+          </p>
+        </div>
+
+        <p className="mt-8 border-l-4 border-indigo-500 pl-4 text-lg font-semibold italic text-slate-900 md:text-xl dark:text-white">
+          Connecting people. Creating opportunities. Building possibilities.
         </p>
       </div>
 
@@ -155,115 +150,99 @@ export const AboutSection = () => {
       </section>
 
       {/* Combined Community and Leadership Sections */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+      <section className="mb-12 lg:mb-16 flex flex-col gap-8">
         <Card background="off">
           <CardHeader>
             <h3 className="text-2xl md:text-3xl font-bold mb-4">
-              🤝 Community Involvement
+              Community Involvement
             </h3>
           </CardHeader>
           <CardContent>
             <p className="text-base leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-              Beyond client work, we invest in tech education and empower
-              communities to rise together:
+              We believe in creating opportunities, sharing knowledge, and
+              contributing to stronger, more connected communities:
             </p>
 
             <ul className="space-y-2 mb-4 text-base leading-relaxed">
-              {volunteerActivities.map((item, index) => (
+              {communityActivities.map((item, index) => (
                 <li key={index} className="flex items-start gap-3">
-                  <span className="text-sky dark:text-indigo">•</span>
+                  <item.icon className="w-5 h-5 shrink-0 text-sky dark:text-indigo" />
+
                   <span className="text-slate-700 dark:text-slate-300">
-                    {item}
+                    {item.title}
                   </span>
                 </li>
               ))}
             </ul>
           </CardContent>
         </Card>
+      </section>
+      <section>
+        <Card background="off">
+          <CardHeader className="flex flex-col items-center gap-4">
+            <h3 className="text-2xl md:text-3xl font-bold text-center">
+              Our Management Team
+            </h3>
 
-        <div>
-          <Card background="off">
-            <CardHeader className="flex flex-col items-center gap-6">
-              <h3 className="text-2xl md:text-3xl font-bold mb-4">
-                👨‍💻 Management
-              </h3>
-              <div className="relative w-24 h-24 rounded-full overflow-hidden flex-shrink-0 mx-auto sm:mx-0">
-                <Image
-                  src="/authors/eliot.webp"
-                  alt="Eliot Sanford"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 
-                  (max-width: 1200px) 50vw,
-                  33vw"
-                  className="object-cover"
-                />
-              </div>
-              <div>
-                <h4 className="text-xl md:text-2xl font-semibold mb-1 text-center sm:text-left">
-                  Eliot Sanford
-                </h4>
-                <p className="text-indigo dark:text-sky font-medium mb-2 text-center sm:text-left">
-                  Lead Engineer
-                </p>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-slate-700 dark:text-slate-300 mb-4">
-                With over 6 years steering the React ecosystem, I've helped
-                guide both startups and enterprise teams focusing on
-                performance, accessibility, and scalable solutions. Follow me on
-                Twitter at{' '}
-                <Link
-                  href="https://twitter.com/techieEliot"
-                  variant="inlineLink"
+            <p className="text-indigo dark:text-sky font-medium text-center">
+              Meet the people leading our business, technology, and operations.
+            </p>
+          </CardHeader>
+
+          <CardContent>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mt-6">
+              {managementTeam.map((member) => (
+                <div
+                  key={member.name}
+                  className="flex flex-col justify-center items-center text-center"
                 >
-                  @techieEliot
-                </Link>
-                .
-              </p>
-              {/* Social Links */}
-              <CardActions className="flex flex-wrap gap-3 justify-center sm:justify-start mb-4">
-                <Link
-                  href="https://www.techieeliot.com"
-                  className="flex items-center gap-2 text-sm px-3 py-1.5 rounded-full bg-sky-100 dark:bg-indigo/10 text-indigo dark:text-sky hover:bg-sky/20 dark:hover:bg-indigo/20 transition-colors"
-                  aria-label="Go to Eliot's Website"
-                >
-                  <Icon name="Globe" className="w-4 h-4" />
-                  <span>Website</span>
-                </Link>
-                <Link
-                  href="https://www.linkedin.com/in/techieeliot"
-                  className="flex items-center gap-2 text-sm px-3 py-1.5 rounded-full bg-sky-100 dark:bg-indigo/10 text-indigo dark:text-sky hover:bg-sky/20 dark:hover:bg-indigo/20 transition-colors"
-                  aria-label="Go to Eliot's LinkedIn profile"
-                >
-                  <Icon name="Linkedin" className="w-4 h-4" />
-                  <span>LinkedIn</span>
-                </Link>
-                <Link
-                  href="https://github.com/techieeliot"
-                  className="flex items-center gap-2 text-sm px-3 py-1.5 rounded-full bg-sky-100 dark:bg-indigo/10 text-indigo dark:text-sky hover:bg-sky/20 dark:hover:bg-indigo/20 transition-colors"
-                  aria-label="Go to Eliot's GitHub profile techie eliot"
-                >
-                  <Icon name="Github" className="w-4 h-4" />
-                  <span>GitHub</span>
-                </Link>
-                <Link
-                  href="mailto:techieEliot@gmail.com"
-                  className="flex items-center gap-2 text-sm px-3 py-1.5 rounded-full bg-sky-100 dark:bg-indigo/10 text-indigo dark:text-sky hover:bg-sky/20 dark:hover:bg-indigo/20 transition-colors"
-                  aria-label="Get in touch with Eliot at techieEliot@gmail.com"
-                >
-                  <Icon name="Mail" className="w-4 h-4" />
-                  <span>Email</span>
-                </Link>
-              </CardActions>
-            </CardContent>
-          </Card>
-        </div>
+                  <div className="relative w-28 h-28 rounded-full overflow-hidden mb-4">
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      fill
+                      sizes="112px"
+                      className="object-cover"
+                    />
+                  </div>
+
+                  <h4 className="text-lg font-semibold">{member.name}</h4>
+
+                  <p className="text-indigo dark:text-sky text-sm font-medium mt-1">
+                    {member.role}
+                  </p>
+
+                  <div className="flex gap-4 mt-4">
+                    {member.linkedin && (
+                      <Link
+                        href={member.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${member.name} LinkedIn`}
+                      >
+                        <Linkedin className="w-5 h-5" />
+                      </Link>
+                    )}
+
+                    {member.email && (
+                      <Link
+                        href={`mailto:${member.email}`}
+                        aria-label={`Email ${member.name}`}
+                      >
+                        <Mail className="w-5 h-5" />
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Blueberry Story Section */}
-        <section className="col-span-1 md:col-span-2 mt-8">
+        {/* <section className="col-span-1 md:col-span-2 mt-8">
           <BlueberryStory />
-        </section>
+        </section> */}
       </section>
     </article>
   );
@@ -273,7 +252,7 @@ export const CompanyFacts = () => {
   return (
     <Card background="mode" className="pb-6">
       <CardHeader>
-        <h3 className="text-2xl md:text-3xl font-bold mb-6">Company Facts</h3>
+        <h3 className="text-2xl md:text-3xl font-bold mb-6">Who We Are</h3>
       </CardHeader>
       <CardContent>
         <ul className="space-y-5">
@@ -330,49 +309,49 @@ export const ConnectWithUs = () => {
   );
 };
 
-export function BlueberryStory() {
-  return (
-    <Card className="bg-gradient-to-r from-sky/5 to-indigo/5 dark:from-sky/10 dark:to-indigo/10 pb-6">
-      <CardHeader className="flex flex-col items-center gap-6 pt-6">
-        <LogoEmblem size="xl" />
-        <CardTitle>
-          <h3 className="text-2xl md:text-3xl font-bold mb-4">
-            🌱 The Logo 🫐
-          </h3>
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-6">
-        <p className="text-base leading-relaxed">
-          Our logo tells a story of our roots and our mission.
-        </p>
-        <p>
-          The ring surrounding the atom represents a blueberry, a nod to our
-          Mississippi heritage and our commitment to growth. Seeing any plant to
-          fruit is a labor of love, and we believe that the same care and
-          attention should be given to the technology we create. Just as a
-          blueberry grows from a seed to a fruit, we nurture our projects from
-          concept to completion, ensuring that they are not only functional but
-          also remarkable and delightful.
-        </p>
-        <p>
-          Inside the blueberry, there is a React atom, symbolizing our focus on
-          React.js web development. The atom represents our core belief in
-          building applications that are not only reactive and fast but also
-          accessible and user-friendly. The React atom is in the center of the
-          blueberry, also known as the calyx, reprsents our core belief in
-          React.js web development.
-        </p>
-        <p>
-          We believe in supporting grassroots efforts, and our logo reflects
-          that. The blueberry is a symbol of our commitment to nurturing both
-          technology and relationships. While we're city folks at heart, our
-          family's agrarian roots inspire our grounded approach.
-        </p>
-        <p className="text-base leading-relaxed italic">
-          And fun fact: Eliot's blue compact sedan was affectionately named the
-          "Blueberry", too!
-        </p>
-      </CardContent>
-    </Card>
-  );
-}
+// export function BlueberryStory() {
+//   return (
+//     <Card className="bg-gradient-to-r from-sky/5 to-indigo/5 dark:from-sky/10 dark:to-indigo/10 pb-6">
+//       <CardHeader className="flex flex-col items-center gap-6 pt-6">
+//         <LogoEmblem size="xl" />
+//         <CardTitle>
+//           <h3 className="text-2xl md:text-3xl font-bold mb-4">
+//             🌱 The Logo 🫐
+//           </h3>
+//         </CardTitle>
+//       </CardHeader>
+//       <CardContent className="space-y-6">
+//         <p className="text-base leading-relaxed">
+//           Our logo tells a story of our roots and our mission.
+//         </p>
+//         <p>
+//           The ring surrounding the atom represents a blueberry, a nod to our
+//           Mississippi heritage and our commitment to growth. Seeing any plant to
+//           fruit is a labor of love, and we believe that the same care and
+//           attention should be given to the technology we create. Just as a
+//           blueberry grows from a seed to a fruit, we nurture our projects from
+//           concept to completion, ensuring that they are not only functional but
+//           also remarkable and delightful.
+//         </p>
+//         <p>
+//           Inside the blueberry, there is a React atom, symbolizing our focus on
+//           React.js web development. The atom represents our core belief in
+//           building applications that are not only reactive and fast but also
+//           accessible and user-friendly. The React atom is in the center of the
+//           blueberry, also known as the calyx, reprsents our core belief in
+//           React.js web development.
+//         </p>
+//         <p>
+//           We believe in supporting grassroots efforts, and our logo reflects
+//           that. The blueberry is a symbol of our commitment to nurturing both
+//           technology and relationships. While we're city folks at heart, our
+//           family's agrarian roots inspire our grounded approach.
+//         </p>
+//         <p className="text-base leading-relaxed italic">
+//           And fun fact: Eliot's blue compact sedan was affectionately named the
+//           "Blueberry", too!
+//         </p>
+//       </CardContent>
+//     </Card>
+//   );
+// }

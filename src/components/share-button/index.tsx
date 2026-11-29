@@ -63,7 +63,7 @@ export function ShareButton({
       onClick: async () => {
         const mailtoUrl = `mailto:?subject=${encodeURIComponent(
           title
-        )}&body=${encodeURIComponent(`Check out this SANFORDEV blog.\n\n${description}\n\nRead more: ${url}`)}`;
+        )}&body=${encodeURIComponent(`Check out this openheptagon blog.\n\n${description}\n\nRead more: ${url}`)}`;
         window.location.href = mailtoUrl;
       },
       label: 'Share via email',

@@ -15,28 +15,50 @@ import {
 } from '@/components/ui/card';
 import { Link } from '@/components/ui/link';
 import { ServiceCardProps } from './types';
+import { useState } from 'react';
 
 export function ServicesMainContent() {
+  // inside your component:
+  const [hovered, setHovered] = useState(false);
   return (
     <section className="lg:col-span-8 space-y-12">
       {/* Hero Image Section */}
-      <div className="relative min-h-96 sm:h-72 md:h-80 rounded-lg overflow-hidden shadow-lg">
-        <Image
-          src="/images/pic09.webp"
-          alt="Modern development workspace"
-          fill
-          sizes="(max-width: 768px) 100vw, 66vw"
-          priority
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-sky/40 to-indigo/30 dark:from-sky/50 dark:to-indigo/40 flex flex-col items-center justify-center text-center px-6">
+      <div
+        className="relative min-h-96 sm:h-72 md:h-80 rounded-lg overflow-hidden shadow-lg"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            filter: hovered ? 'blur(0px)' : 'blur(6px)',
+            transform: hovered ? 'scale(1.25)' : 'scale(1.05)',
+            transition: 'all 700ms ease-out',
+          }}
+        >
+          <Image
+            src="/images/service.png"
+            alt="Modern development workspace"
+            fill
+            sizes="(max-width: 768px) 100vw, 66vw"
+            priority
+            className="object-cover"
+          />
+        </div>
+
+        <div
+          className="absolute inset-0 bg-gradient-to-br from-sky/40 to-indigo/30 dark:from-sky/50 dark:to-indigo/40 flex flex-col items-center justify-center text-center px-6"
+          style={{
+            opacity: hovered ? 0 : 1,
+            transition: 'opacity 500ms ease-out',
+          }}
+        >
           <h1 className="text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4 drop-shadow-lg">
-            Cultivating Digital Excellence
+            People. Technology. Opportunities.
           </h1>
           <p className="text-lg text-white max-w-2xl mx-auto drop-shadow-lg">
-            In a manner that echoes the care of a well-tended garden, we nurture
-            your projects with expertise and a grounded, relationship-focused
-            approach.
+            We connect businesses with skilled IT professionals and deliver
+            technology solutions that help organizations move forward.
           </p>
         </div>
       </div>
@@ -73,10 +95,10 @@ export function ServicesMainContent() {
               'text-slate-700 dark:text-slate-300'
             )}
           >
-            At SANFORDEV Consulting, we cultivate digital solutions with the
-            same attention to detail as tending a thoughtfully nurtured garden.
-            Each project grows from a strong foundation, combining innovative
-            technology with genuine, heartfelt service.
+            At Open Heptagon, we believe successful projects begin with
+            understanding people and business needs. We work to connect
+            organizations with the right professionals, expertise, and
+            technology resources.
           </p>
 
           <p
@@ -85,10 +107,9 @@ export function ServicesMainContent() {
               'text-slate-700 dark:text-slate-300'
             )}
           >
-            From comprehensive Next.js applications to finely-tuned React
-            components, we merge cutting-edge technology with down-to-earth
-            values. We're not just building code; we're growing a community of
-            creative problem solvers dedicated to driving success.
+            From IT staffing to custom software development and technology
+            consulting, we take a practical and collaborative approach to
+            delivering solutions that support business goals.
           </p>
 
           <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">

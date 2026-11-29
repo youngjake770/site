@@ -1,10 +1,8 @@
 const domainUrls = [
-  'https://www.sanfordev.com', // Primary domain
-  'https://sanfor.dev',
-  'https://www.sanfordev.io',
-  'https://www.sanfordev.net',
-  'https://sanfordev.netlify.app',
-  'https://devsouth.us',
+  'https://www.openheptagon.com', // Primary domain
+  'https://www.openheptagon.io',
+  'https://www.openheptagon.net',
+  'https://openheptagon.netlify.app',
   'http://localhost', // Local development
 ];
 
