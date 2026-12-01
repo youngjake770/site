@@ -1,29 +1,25 @@
+import type { Metadata } from 'next';
+import { Suspense } from 'react';
+
 import PageWrapper from '@/components/PageWrapper';
-import { ClientCareersSection as CareersSection } from './components';
-import { Metadata } from 'next';
+import ImageWithFallback from '@/components/image';
+import { ClientCareersSection, HiringProcess } from './components';
 
 export const metadata: Metadata = {
   title: 'Careers | Open Heptagon, Inc.',
   description:
-    'Explore career opportunities with Open Heptagon. Connect your skills with opportunities in technology, recruitment, and professional services.',
+    'Explore professional opportunities in technology, business development, and operations with Open Heptagon.',
   alternates: {
     canonical: '/careers',
   },
-  keywords: [
-    'Open Heptagon Careers',
-    'IT Career Opportunities',
-    'Technology Jobs',
-    'IT Recruitment',
-    'Professional Opportunities',
-  ],
   openGraph: {
     title: 'Careers | Open Heptagon, Inc.',
     description:
-      'Discover career opportunities and connect with Open Heptagon.',
+      'Connect your skills with professional opportunities at Open Heptagon.',
     url: 'https://openheptagon.com/careers',
     images: [
       {
-        url: '/images/social-card.webp',
+        url: '/careers/careers-hero.png',
         width: 1200,
         height: 630,
         alt: 'Careers at Open Heptagon',
@@ -32,21 +28,52 @@ export const metadata: Metadata = {
   },
 };
 
-export default function CareersRoute() {
+export default function CareersPage() {
   return (
     <PageWrapper>
-      <header className="mb-5 lg:mb-8">
-        <h1 className="text-4xl lg:text-5xl font-bold tracking-tight mb-4 text-center lg:text-left">
-          Careers at Open Heptagon
-        </h1>
+      <main className="pb-20">
+        <section className="group relative mb-16 overflow-hidden rounded-2xl">
+          {/* Background image: zooms in on hover */}
+          <ImageWithFallback
+            src="/careers/career.png"
+            alt="Professionals collaborating in a modern workplace"
+            width={1600}
+            height={700}
+            priority
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+          />
 
-        <p className="text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto lg:mx-0 text-center lg:text-left">
-          Connect your skills, discover new opportunities, and build your
-          professional future with Open Heptagon.
-        </p>
-      </header>
+          {/* Overlay: fades out on hover so the image becomes clear */}
+          <div className="absolute inset-0 bg-slate-900/60 transition-opacity duration-500 group-hover:opacity-0" />
 
-      <CareersSection />
+          {/* Content: fades out and drifts slightly on hover */}
+          <header className="relative z-10 px-6 py-16 transition-all duration-500 sm:px-10 sm:py-24 lg:px-16 lg:py-32 group-hover:-translate-y-2 group-hover:opacity-0">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="h-1 w-8 rounded-full bg-indigo-400" />
+              <span className="text-sm font-semibold uppercase tracking-[0.16em] text-indigo-300">
+                Join Our Network
+              </span>
+            </div>
+
+            <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Build your next opportunity with us.
+            </h1>
+
+            <p className="mt-6 max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">
+              We connect professionals with meaningful opportunities across
+              technology, business development, and operations. Explore our
+              openings and take the next step in your professional journey.
+            </p>
+          </header>
+        </section>
+
+        {/* useSearchParams inside ClientCareersSection requires Suspense */}
+        <Suspense fallback={null}>
+          <ClientCareersSection />
+        </Suspense>
+
+        <HiringProcess />
+      </main>
     </PageWrapper>
   );
 }

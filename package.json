@@ -34,7 +34,10 @@
     "prebuild": "npm run clean",
     "pre-commit": "lint-staged",
     "type-check": "tsc --noEmit",
-    "verify:files": "ls -la .next/"
+    "verify:files": "ls -la .next/",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv"
   },
   "dependencies": {
     "@axe-core/react": "^4.10.1",
@@ -74,6 +77,7 @@
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-hook-form": "^7.55.0",
+    "resend": "^6.41.0",
     "sanity": "^2.36.6",
     "sharp": "^0.33.5",
     "sonner": "^2.0.3",

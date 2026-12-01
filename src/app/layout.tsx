@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Poppins, Montserrat } from 'next/font/google';
-import './globals.css';
-import { Toaster } from 'sonner';
 
+import { Toaster } from 'sonner';
 import { domains } from '@/config/domains';
 import { cn } from '@/lib/utils';
 import { ErrorHandler } from '@/components/error-handler';
@@ -11,6 +10,7 @@ import Header from '@/components/header';
 import Footer from '@/components/footer';
 import Head from 'next/head';
 import OrganizationSchema from '@/components/structured-data/OrganizationSchema';
+import './globals.css';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -68,17 +68,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
 export const metadata: Metadata = {
   title: {
-    default: 'openheptagon Consulting | Modern Web Development Services',
-    template: '%s | openheptagon Consulting',
+    default: 'Open Heptagon, Inc | Modern Web Development Services',
+    template: '%s | Open Heptagon, Inc',
   },
   description:
     'Expert React ecosystem development services for startups and enterprises. Performance-focused web applications built with Next.js, TypeScript, and modern tools.',
   keywords: [
-    'openheptagon CONSULTING LLC',
-    'openheptagon',
-    'Eliot Sanford',
-    'Sanford, Eliot',
-    'hey@sanfor.dev',
+    'Open Heptagon, Inc',
+    'heptagon',
+    'support@heptagon.com',
     'Custom Computer Programming Services',
     'Custom Software Development',
     'Web Development Services',
@@ -93,8 +91,8 @@ export const metadata: Metadata = {
     'Web Applications Development',
     'Website Performance Optimization',
     'Responsive Web Design Services',
-    'Mississippi-based',
-    'Mississippi BID 1485905',
+    'Califonia-based',
+    'Califonia BID 1485905',
     'Web Design Consulting',
     'Enterprise-Level Web Development Services',
     'Startup Web Development Services',
@@ -117,9 +115,11 @@ export const metadata: Metadata = {
     'Web Frameworks Expert',
     'Web Architecture Planning and Design Patterns Expertise',
   ],
-  authors: [{ name: 'Eliot Sanford', url: 'https://www.techieeliot.com' }],
-  creator: 'Eliot Sanford',
-  publisher: 'openheptagon Consulting LLC',
+  authors: [
+    { name: 'Open Heptagon Team', url: 'https://www.openheptagon.com' },
+  ],
+  creator: 'Open Heptagon Team',
+  publisher: 'Open Heptagon, Inc',
   formatDetection: {
     email: true,
     address: true,
@@ -128,7 +128,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     domains.primary ||
       process.env.NEXT_PUBLIC_SITE_URL ||
-      'https://openheptagon.com'
+      'https://heptagon.com'
   ),
   alternates: {
     canonical: '/',
@@ -137,17 +137,18 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'openheptagon Consulting | Modern Web Development Services',
+    title:
+      'Open Heptagon, Inc | IT Staffing, Recruitment, and Web Development Services',
     description:
       'Expert React ecosystem development services for startups and enterprises. Performance-focused web applications built with Next.js, TypeScript, and modern tools.',
     url: domains.primary,
-    siteName: 'openheptagon Consulting',
+    siteName: 'Open Heptagon, Inc',
     images: [
       {
-        url: `${domains.primary}/images/social-card.webp`,
+        url: `${domains.primary}/logos/company-logo-transparent-preserved-line-colors.png`,
         width: 1200,
         height: 630,
-        alt: 'openheptagon Consulting - React Ecosystem Specialists',
+        alt: 'Open Heptagon, Inc - IT Staffing, Recruitment, and Web Development Services',
       },
     ],
     locale: 'en_US',
@@ -155,7 +156,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'openheptagon Consulting | Modern Web Development Services',
+    title:
+      'Open Heptagon, Inc | IT Staffing, Recruitment, and Web Development Services',
     description:
       'Expert React ecosystem development services for startups and enterprises.',
     creator: '@techieEliot',
@@ -178,7 +180,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: '/favicon.ico',
+        url: '/logos/company-logo-transparent-preserved-line-colors.png',
         sizes: '32x32',
       },
     ],

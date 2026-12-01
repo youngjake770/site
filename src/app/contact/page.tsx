@@ -68,12 +68,9 @@ export default function ContactPage() {
           </h1>
 
           <p className="text-xl max-w-2xl mx-auto">
-            Ready to transform your digital presence? We genuinely care about
-            your vision and are here to listen, advise, and partner with you on
-            your next project. Whether you're bursting with a creative idea or
-            have a practical question, our team is ready to support you every
-            step of the way. And if you're wondering, yes—we still find time to
-            laugh about that ever-growing coffee collection ☕.
+            Have a question, a project in mind, or an opportunity to explore?
+            We'd love to hear from you. Connect with our team to discuss your
+            needs and discover how we can work together.
           </p>
         </div>
       </div>

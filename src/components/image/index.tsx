@@ -1,3 +1,5 @@
+'use client';
+
 import Image, { ImageProps } from 'next/image';
 import { useState, forwardRef } from 'react';
 
@@ -8,7 +10,13 @@ export interface ImageWithFallbackProps extends Omit<ImageProps, 'alt'> {
 
 const ImageWithFallback = forwardRef<HTMLImageElement, ImageWithFallbackProps>(
   (
-    { alt, src, fallbackSrc = '/images/pic05.webp', className, ...rest },
+    {
+      alt,
+      src,
+      fallbackSrc = '/images/open_heptagon_inc_cover.jpg',
+      className,
+      ...rest
+    },
     ref
   ) => {
     const [imgSrc, setImgSrc] = useState(src);

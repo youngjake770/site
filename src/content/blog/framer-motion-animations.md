@@ -1,22 +1,11 @@
 ---
 title: 'Creating Fluid Animations with Framer Motion'
-publishedAt: '2025-04-01'
+publishedAt: '2025-07-01'
 summary: 'Learn how to create smooth, engaging animations in React applications using Framer Motion with practical examples and best practices.'
 image: '/blog/framer-motion-animations.webp'
-author:
-  {
-    name: 'Eliot Sanford',
-    image: '/authors/eliot.webp',
-    social:
-      {
-        twitter: 'techieeliot',
-        github: 'techieeliot',
-        linkedin: 'techieeliot',
-        website: 'https://techieeliot.com/',
-      },
-  }
+author: { name: 'Daniel Foster', image: '/team/default.png' }
 tags: ['animations', 'react.js', 'framer-motion']
-featured: true
+featured: false
 ---
 
 Animations can turn a static screen into a vibrant experience—much like the gentle sway of a flourishing garden.

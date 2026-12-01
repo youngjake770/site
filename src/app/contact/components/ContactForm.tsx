@@ -69,10 +69,9 @@ export default function ContactForm() {
         </CardTitle>
 
         <p className="text-base leading-relaxed mb-6 max-w-2xl mx-auto">
-          Whether you're looking for innovative technical consulting, expertly
-          crafted web development, or quick, attentive support, our team is here
-          to help bring your vision to life. We genuinely care about your
-          goals—and yes, our coffee is always strong ☕.
+          Have an idea, a business challenge, or a project in mind? Let's start
+          a conversation and explore how Open Heptagon can help bring your
+          vision to life through the right people and technology.
         </p>
       </CardHeader>
       <CardContent>
@@ -151,11 +150,18 @@ export default function ContactForm() {
                   >
                     Please select a subject
                   </option>
-                  <option value="Technical Consulting">
-                    Technical Consulting
+                  <option value="IT Staffing & Talent Solutions">
+                    IT Staffing & Talent Solutions
                   </option>
-                  <option value="Web Development">Web Development</option>
-                  <option value="Emergency Support">Emergency Support</option>
+                  <option value="IT Consulting & Technology">
+                    IT Consulting & Technology
+                  </option>
+                  <option value="Business Partnership">
+                    Business Partnership
+                  </option>
+                  <option value="Software Development">
+                    Software Development
+                  </option>
                   <option value="General Inquiry">General Inquiry</option>
                 </select>
               </FormField>

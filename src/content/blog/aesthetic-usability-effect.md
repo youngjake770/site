@@ -1,22 +1,11 @@
 ---
 title: 'Embracing the Aesthetic-Usability Effect: Beauty Meets Function in UX'
-publishedAt: '2025-04-15'
+publishedAt: '2025-11-15'
 summary: 'A personal dive into the Aesthetic-Usability Effect from The Laws of UX—exploring how beautiful design tricks our brains into loving usability.'
 image: '/blog/aesthetic-usability-effect.webp'
-author:
-  {
-    name: 'Eliot Sanford',
-    image: '/authors/eliot.webp',
-    social:
-      {
-        twitter: 'techieeliot',
-        github: 'techieeliot',
-        linkedin: 'techieeliot',
-        website: 'https://techieeliot.com/',
-      },
-  }
+author: { name: 'Ethan Brooks', image: '/team/default.png' }
 tags: ['ui/ux', 'design', 'aesthetics', 'usability', 'laws of ux']
-featured: true
+featured: false
 ---
 
 I absolutely love _The Laws of UX_. It’s one of those books that never fails to get me rethinking the way I approach design. One idea that really resonated with me is the **Aesthetic-Usability Effect**. In simple terms: when something looks good, we tend to believe it works better—even if the nuts and bolts might tell another story.

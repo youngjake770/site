@@ -61,7 +61,7 @@ export const RecentPosts = ({ posts }: { posts: Post[] }) => {
               </CardTitle>
             </CardHeader>
             <CardContent className="flex-1 flex flex-col gap-4">
-              <p>By {post.author.name}</p>
+              <p>By {post.author?.name ?? 'Open Heptagon Team'}</p>
               <p className="line-clamp-3">{post.summary}</p>
             </CardContent>
           </Card>
@@ -212,23 +212,26 @@ const defaultBlurDataURL = generateBlurPlaceholder(800, 450);
 export const BlogHero = ({}) => {
   return (
     <header>
-      <div className="relative h-64 sm:h-72 md:h-80 rounded-lg overflow-hidden shadow-lg">
+      <div className="relative h-64 sm:h-72 md:h-80 rounded-lg overflow-hidden shadow-lg group cursor-pointer">
+        {/* Background image */}
         <Image
-          src="/images/open_heptagon_inc_cover.jpg"
+          src="/blog/blog-background.webp"
           alt="Insights & Perspectives"
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 66vw, 800px"
           priority
           quality={90}
-          className="object-cover"
           placeholder="blur"
           blurDataURL={defaultBlurDataURL}
-          loading="eager"
+          className="object-cover scale-100 group-hover:scale-125 transition-all duration-700 ease-in-out"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-sky/40 to-indigo/30 dark:from-sky/50 dark:to-indigo/40 flex flex-col items-center justify-center text-center px-6">
+
+        {/* Gradient and content */}
+        <div className="absolute inset-0 bg-gradient-to-br from-sky/40 to-indigo/30 dark:from-sky/50 dark:to-indigo/40 flex flex-col items-center justify-center text-center px-6 opacity-100 group-hover:opacity-0 transition-opacity duration-500 ease-in-out">
           <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4 drop-shadow-lg">
             Insights & Perspectives
           </h1>
+
           <p className="text-sm md:text-lg max-w-2xl mx-auto text-white drop-shadow-lg">
             Explore insights on IT talent, software development, and business
             technology. Discover ideas, practical perspectives, and emerging

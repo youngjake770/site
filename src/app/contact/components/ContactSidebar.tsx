@@ -33,6 +33,7 @@ export function ContactSidebar() {
       )}
     >
       <div className="space-y-6">
+        <h5>Open Heptagon, Inc.</h5>
         <ContactInfo
           icon={
             <Icon name="Mail" className="w-6 h-6 text-indigo dark:text-sky" />
@@ -40,11 +41,11 @@ export function ContactSidebar() {
           title="Email"
           content={
             <Link
-              href="mailto:hey@sanfor.dev"
+              href="mailto:jake@openheptagon.com"
               aria-label="Click here to open a new email to hey@sanfor.dev"
               noButtonWrapper
             >
-              hey@sanfor.dev
+              jake@openheptagon.com
             </Link>
           }
         />
@@ -55,11 +56,11 @@ export function ContactSidebar() {
           title="Phone"
           content={
             <Link
-              href="tel:+16623126815"
+              href="tel:+16502603527"
               aria-label="If you're on a mobile device, click here to call our number: 662-312-6815"
               noButtonWrapper
             >
-              (662) 312-6815
+              (650) 260-3527
             </Link>
           }
         />
@@ -68,7 +69,7 @@ export function ContactSidebar() {
             <Icon name="MapPin" className="w-6 h-6 text-indigo dark:text-sky" />
           }
           title="Location"
-          content="Clinton, Mississippi, USA"
+          content="San Jose, California, USA"
         />
       </div>
     </aside>

@@ -46,8 +46,8 @@ export const metadata: Metadata = {
     images: ['/images/portfolio-social.webp'],
   },
   icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon.ico',
+    icon: '/logos/company-logo-transparent-preserved-line-colors.png',
+    shortcut: '/logos/company-logo-transparent-preserved-line-colors.png',
   },
 };
 

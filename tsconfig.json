@@ -48,7 +48,8 @@
     "src/__tests__/**/*.ts",
     "src/__tests__/**/*.tsx",
     "jest.config.ts",
-    ".next/types/**/*.ts"
+    ".next/types/**/*.ts",
+    "next.config.js"
   ],
   "exclude": ["node_modules"]
 }

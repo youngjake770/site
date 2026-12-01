@@ -58,15 +58,15 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: '/favicon.ico',
+        url: '/logos/company-logo-transparent-preserved-line-colors.png',
         sizes: '16x16',
       },
       {
-        url: '/favicon.ico',
+        url: '/logos/company-logo-transparent-preserved-line-colors.png',
         sizes: '32x32',
       },
       {
-        url: '/favicon.ico',
+        url: '/logos/company-logo-transparent-preserved-line-colors.png',
         sizes: '48x48',
       },
     ],

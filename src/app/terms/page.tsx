@@ -1,628 +1,506 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import PageWrapper from '@/components/PageWrapper';
-import { Link } from '@/components/ui/link';
 import { TableOfContents, LegalSection, LegalSections } from './components';
-
-export const revalidate = 3600; // cache for 1 hour
+import { Link } from '@/components/ui/link';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | openheptagon',
+  title: 'Terms of Service | Open Heptagon, Inc.',
   description:
-    "These Terms of Service (“Legal Terms”) govern your access to and use of openheptagon's website and services. Last updated April 22, 2025.",
-  alternates: { canonical: '/terms-of-service' },
-  keywords: [
-    'Terms of Service for openheptagon Consulting',
-    'Legal Terms and Conditions for openheptagon',
-    'User Agreement for openheptagon Services',
-    'Privacy Policy and Legal Disclaimer for openheptagon',
-    'User Responsibilities and Conduct on openheptagon',
-  ],
+    'Review the Terms of Service governing access to and use of the Open Heptagon, Inc. website and its IT staffing, recruitment, software development, and consulting services.',
+  alternates: {
+    canonical: '/terms-of-service',
+  },
   openGraph: {
-    title: 'Terms of Service | openheptagon',
+    title: 'Terms of Service | Open Heptagon, Inc.',
     description:
-      "These Terms of Service govern your access to and use of openheptagon's website and services. Last updated April 22, 2025.",
+      'Terms governing access to and use of the Open Heptagon website.',
     url: 'https://openheptagon.com/terms',
     images: [
       {
         url: '/images/social-card.webp',
         width: 1200,
         height: 630,
-        alt: 'openheptagon Terms of Service',
+        alt: 'Open Heptagon Terms of Service',
       },
     ],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Terms of Service | openheptagon',
-    description:
-      'These Terms of Service govern your access to and use of openheptagon’s website and services. Last updated April 22, 2025.',
-    images: ['/images/social-card.webp'],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon.ico',
-  },
 };
 
-export default function TermsOfService() {
+export default function TermsOfServicePage() {
   return (
     <PageWrapper>
-      <article className="prose dark:prose-invert max-w-none space-y-8 px-0 sm:px-8 md:px-10 lg:px-12 xl:px-32 py-8">
-        {/* Header */}
-        <h1>Terms of Service</h1>
-        <p className="text-sm text-gray-600 dark:text-gray-400">
-          Last updated April 22, 2025
-        </p>
+      <main className="container mx-auto max-w-7xl px-6 py-16">
+        <header className="mb-12">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-wider">
+            Legal
+          </p>
 
-        <TableOfContents />
+          <h1 className="mb-5 text-4xl font-bold tracking-tight md:text-5xl">
+            Terms of Service
+          </h1>
 
-        <LegalSections>
-          <LegalSection id="definitions" title="Definitions">
-            <p>For these Legal Terms, the following definitions apply:</p>
-            <dl className="space-y-4">
-              {/* Basic Entities */}
-              <dt>
-                <strong>"User"</strong>
-              </dt>
-              <dd>
-                Any individual or entity that accesses or uses the Services.
-              </dd>
+          <p className="max-w-3xl text-lg text-muted-foreground">
+            These Terms of Service govern your access to and use of the Open
+            Heptagon, Inc. website and related services. Please review them
+            carefully before using our website or submitting information.
+          </p>
 
-              <dt>
-                <strong>"You"</strong>
-              </dt>
-              <dd>The individual or entity accessing or using the Services.</dd>
+          <p className="mt-5 text-sm text-muted-foreground">
+            Last Updated: November 29, 2026
+          </p>
+        </header>
 
-              <dt>
-                <strong>"We," "us," "our"</strong>
-              </dt>
-              <dd>openheptagon Consulting LLC and its affiliates.</dd>
+        <div className="grid gap-12 lg:grid-cols-[260px_1fr]">
+          <aside className="lg:sticky lg:top-24 lg:self-start">
+            <TableOfContents />
+          </aside>
 
-              {/* Services & Data */}
-              <dt>
-                <strong>"Services"</strong>
-              </dt>
-              <dd>Our website and associated services.</dd>
+          <div className="min-w-0">
+            <LegalSections>
+              <LegalSection
+                id="introduction"
+                title="Introduction and Agreement"
+              >
+                <p>
+                  Welcome to Open Heptagon, Inc. (&quot;Open Heptagon,&quot;
+                  &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;). We are a
+                  US-based IT staffing and technology consulting company
+                  headquartered in San Jose, California.
+                </p>
 
-              <dt>
-                <strong>"Content"</strong>
-              </dt>
-              <dd>
-                Any text, graphics, images, audio, video, or other materials on
-                the Services.
-              </dd>
+                <p>
+                  These Terms of Service (&quot;Terms&quot;) govern your access
+                  to and use of our website at <u>https://openheptagon.com</u>,
+                  including its pages, content, features, and contact or
+                  application forms.
+                </p>
 
-              <dt>
-                <strong>"User Content"</strong>
-              </dt>
-              <dd>
-                Content you submit, post, or otherwise make available through
-                the Services.
-              </dd>
+                <p>
+                  By accessing or using our website, you agree to these Terms.
+                  If you do not agree, please discontinue using the website.
+                </p>
 
-              <dt>
-                <strong>"Third-Party Content"</strong>
-              </dt>
-              <dd>
-                Content not created or owned by openheptagon, including items
-                from other users or third-party websites.
-              </dd>
+                <p>
+                  Separate written agreements may apply to specific services
+                  provided to clients, contractors, or other business partners.
+                  Where applicable, those agreements govern the relevant
+                  business relationship.
+                </p>
+              </LegalSection>
 
-              <dt>
-                <strong>"User Data"</strong>
-              </dt>
-              <dd>
-                Data you provide to us or that we collect in connection with
-                your use of the Services.
-              </dd>
+              <LegalSection id="definitions" title="Definitions">
+                <ul>
+                  <li>
+                    <strong>Website:</strong> The Open Heptagon website and its
+                    publicly available pages and features.
+                  </li>
+                  <li>
+                    <strong>Services:</strong> The professional services offered
+                    by Open Heptagon, including IT staffing, recruitment,
+                    software development, and technology consulting.
+                  </li>
+                  <li>
+                    <strong>Client:</strong> A business or organization that
+                    contacts or engages Open Heptagon for professional services.
+                  </li>
+                  <li>
+                    <strong>Candidate:</strong> An individual who submits an
+                    application, expresses interest in an opportunity, or
+                    participates in a recruitment process.
+                  </li>
+                  <li>
+                    <strong>User:</strong> Any person who accesses or uses the
+                    Website.
+                  </li>
+                  <li>
+                    <strong>Content:</strong> Text, graphics, images, logos,
+                    documents, and other materials made available through the
+                    Website.
+                  </li>
+                </ul>
+              </LegalSection>
 
-              <dt>
-                <strong>"Contributions"</strong>
-              </dt>
-              <dd>
-                Content and materials you create, submit, post, display,
-                transmit, perform, publish, distribute, or broadcast using the
-                Services.
-              </dd>
+              <LegalSection id="services" title="Our Services">
+                <p>
+                  Open Heptagon provides IT staffing and technology consulting
+                  services to businesses and organizations. Our services may
+                  include:
+                </p>
 
-              {/* Policies & Legal Notices */}
-              <dt>
-                <strong>"Legal Terms"</strong>
-              </dt>
-              <dd>
-                These Terms of Service and any other policies or guidelines we
-                provide.
-              </dd>
+                <ul>
+                  <li>
+                    IT staffing and recruitment, including talent sourcing,
+                    candidate screening, and professional placement support.
+                  </li>
+                  <li>Custom software and web application development.</li>
+                  <li>Technology consulting and solution planning.</li>
+                  <li>IT project coordination and operational support.</li>
+                  <li>
+                    Related technology and professional services agreed upon
+                    with our clients.
+                  </li>
+                </ul>
 
-              <dt>
-                <strong>"Privacy Policy"</strong>
-              </dt>
-              <dd>
-                Our{' '}
-                <Link href="/privacy" variant="inlineLink">
-                  Privacy Policy
-                </Link>{' '}
-                that explains how we collect, use, and protect your personal
-                information.
-              </dd>
+                <p>
+                  The availability and scope of services may vary depending on
+                  project requirements, business needs, and applicable
+                  agreements.
+                </p>
 
-              <dt>
-                <strong>"Legal Disclaimer"</strong>
-              </dt>
-              <dd>
-                Our disclaimer of liability for information provided on the
-                Services.
-              </dd>
+                <p>
+                  Specific deliverables, fees, timelines, responsibilities, and
+                  service conditions may be established in separate written
+                  agreements between Open Heptagon and its clients.
+                </p>
+              </LegalSection>
 
-              {/* Governing Provisions */}
-              <dt>
-                <strong>"Governing Law"</strong>
-              </dt>
-              <dd>
-                The laws of the State of Mississippi, without reference to its
-                conflict-of-law rules.
-              </dd>
+              <LegalSection
+                id="eligibility"
+                title="Eligibility and User Responsibilities"
+              >
+                <p>
+                  You agree to use the Website only for lawful purposes and in
+                  accordance with these Terms. You are responsible for ensuring
+                  that information you provide is accurate, current, and
+                  complete.
+                </p>
 
-              <dt>
-                <strong>"Arbitration"</strong>
-              </dt>
-              <dd>
-                Disputes are resolved through binding arbitration rather than by
-                court.
-              </dd>
+                <p>
+                  If you submit information on behalf of a company or another
+                  person, you represent that you are authorized to do so.
+                </p>
 
-              <dt>
-                <strong>"Severability"</strong>
-              </dt>
-              <dd>
-                If any provision is unenforceable or invalid, the remaining
-                provisions will remain in full force and effect.
-              </dd>
+                <p>
+                  Candidates are responsible for providing truthful information
+                  about their qualifications, experience, employment history,
+                  and professional background.
+                </p>
+              </LegalSection>
 
-              <dt>
-                <strong>"Entire Agreement"</strong>
-              </dt>
-              <dd>
-                The complete and final agreement between you and us regarding
-                the Services, superseding all prior agreements.
-              </dd>
+              <LegalSection
+                id="prohibited-activities"
+                title="Prohibited Activities"
+              >
+                <p>You agree not to:</p>
 
-              {/* User Responsibilities & Conduct */}
-              <dt>
-                <strong>"User Obligations"</strong>
-              </dt>
-              <dd>
-                Your responsibilities when using the Services, including
-                compliance with these Legal Terms and all applicable laws.
-              </dd>
-            </dl>
-          </LegalSection>
-          <LegalSection id="introduction" title="Introduction">
-            <p>
-              These Terms of Service ("Legal Terms") form a binding agreement
-              between you and openheptagon Consulting LLC. Our office is at 110
-              Lake Forest Ln, Clinton, MS 39056, USA.
-            </p>
-            <p>
-              By using our website (
-              <Link href="https://www.openheptagon.com" variant="inlineLink">
-                openheptagon.com
-              </Link>
-              ) and Services, you accept these Legal Terms.
-            </p>
-            <ul>
-              <li>We may update these Legal Terms periodically.</li>
-              <li>Updates are posted on this page.</li>
-              <li>Continued use indicates acceptance.</li>
-            </ul>
-          </LegalSection>
+                <ul>
+                  <li>
+                    Use the Website for unlawful, fraudulent, or misleading
+                    purposes.
+                  </li>
+                  <li>
+                    Submit false, inaccurate, or misleading applications or
+                    business information.
+                  </li>
+                  <li>
+                    Attempt to gain unauthorized access to our systems, servers,
+                    or data.
+                  </li>
+                  <li>
+                    Interfere with the security, availability, or operation of
+                    the Website.
+                  </li>
+                  <li>
+                    Upload malicious code, harmful files, or content intended to
+                    disrupt our systems.
+                  </li>
+                  <li>
+                    Copy, reproduce, distribute, or exploit Website content
+                    without authorization, except where permitted by law.
+                  </li>
+                  <li>
+                    Impersonate another person or misrepresent your identity or
+                    affiliation.
+                  </li>
+                </ul>
+              </LegalSection>
 
-          <LegalSection id="agreement" title="Agreement to Our Legal Terms">
-            <p>
-              By using the Services, you confirm that you have read and agree to
-              these Legal Terms.
-            </p>
-            <p>
-              • Users under 18 or lacking legal capacity should not use the
-              Services.
-            </p>
-          </LegalSection>
+              <LegalSection
+                id="recruitment"
+                title="Job Applications and Recruitment"
+              >
+                <p>
+                  Open Heptagon may publish employment, contract, freelance, or
+                  other professional opportunities through the Website.
+                </p>
 
-          <LegalSection id="services" title="Our Services">
-            <p>
-              openheptagon provides technical consulting, software development,
-              and web-based solutions built on React, Next.js, and related
-              technologies. We strive to make the web more accessible,
-              performant, and delightful.
-            </p>
-            <p>We provide a range of services, including but not limited to:</p>
-            <ul>
-              <li>Custom software and web application development</li>
-              <li>Technical consulting, support, and maintenance</li>
-              <li>Performance optimization</li>
-              <li>UI/UX design and implementation</li>
-              <li>
-                In-person or remote online technical computer training and
-                education
-              </li>
-              <li>Emergency website support</li>
-              <li>General technology systems consulting</li>
-            </ul>
-            <p>
-              We may update or modify the Services at any time without notice.
-              Your continued use of the Services after any changes constitutes
-              acceptance of those changes.
-            </p>
-          </LegalSection>
+                <p>
+                  By submitting an application or expressing interest in an
+                  opportunity, you acknowledge that:
+                </p>
 
-          <LegalSection id="user-reps" title="User Representations">
-            <p>By using the Services, you represent and warrant that:</p>
-            <ul>
-              <li>
-                you have the legal capacity and agree to comply with these Legal
-                Terms;
-              </li>
-              <li>
-                you are not a minor in the jurisdiction in which you reside;
-              </li>
-              <li>
-                you will not access the Services through automated or non-human
-                means, whether through a bot, script, or otherwise;
-              </li>
-              <li>
-                you will not use the Services for any illegal or unauthorized
-                purpose;
-              </li>
-              <li>
-                your use of the Services will not violate any applicable law or
-                regulation.
-              </li>
-            </ul>
-          </LegalSection>
+                <ul>
+                  <li>
+                    You are providing information voluntarily and are
+                    responsible for its accuracy.
+                  </li>
+                  <li>
+                    Submission of an application does not guarantee an
+                    interview, job offer, contract, or employment.
+                  </li>
+                  <li>
+                    Recruitment decisions depend on the requirements of the
+                    opportunity and the relevant selection process.
+                  </li>
+                  <li>
+                    Open Heptagon may contact you regarding your application or
+                    relevant professional opportunities.
+                  </li>
+                  <li>
+                    Opportunities may be changed, suspended, or withdrawn
+                    without prior notice.
+                  </li>
+                </ul>
 
-          <LegalSection id="prohibited" title="Prohibited Activities">
-            <p>
-              Use the Services only for their intended purpose. Unauthorized
-              commercial use is prohibited.
-            </p>
-            <p>Prohibited actions include:</p>
-            <ul>
-              <li>Extracting data to compile databases without permission.</li>
-              <li>
-                Defrauding or misleading others to acquire sensitive
-                information.
-              </li>
-              <li>Disabling or bypassing security features.</li>
-              <li>
-                Misusing support services or submitting false abuse reports.
-              </li>
-              <li>
-                Using any data transmission mechanism to collect information
-                without consent.
-              </li>
-              <li>Engaging in or facilitating criminal conduct.</li>
-              <li>Transmitting malware, phishing, or other malicious code.</li>
-              <li>
-                Violating applicable export, data privacy, or intellectual
-                property laws.{' '}
-                <Link href="/privacy" variant="inlineLink">
-                  See our Privacy Policy
-                </Link>
-              </li>
-            </ul>
-          </LegalSection>
+                <p>
+                  We do not guarantee that every application will receive an
+                  individual response.
+                </p>
 
-          <LegalSection id="user-content" title="User Generated Content">
-            <p>
-              The Services may invite you to chat, contribute to, or participate
-              in blogs, message boards, online forums, and other functionality,
-              and may provide you with the opportunity to create, submit, post,
-              display, transmit, perform, publish, distribute, or broadcast
-              content and materials to us or on the Services, including but not
-              limited to text, writings, video, audio, photographs, graphics,
-              comments, suggestions, or personal information or other material
-              (collectively, "Contributions").
-            </p>
-            <p>
-              Any Contribution you transmit to us will be treated as
-              non-confidential and non-proprietary. When you create or make
-              available any Contributions, you thereby represent and warrant
-              that:
-            </p>
-            <ul>
-              <li>
-                The creation, distribution, transmission, public display, or
-                performance, and the accessing, downloading, or copying of your
-                Contributions do not and will not infringe the proprietary
-                rights, including but not limited to the copyright, patent,
-                trademark, trade secret, or moral rights of any third party.
-              </li>
-              <li>
-                You are the creator and owner of or have the necessary licenses,
-                rights, consents, releases, and permissions to use and to
-                authorize us, the Services, and other users of the Services to
-                use your Contributions in any manner contemplated by the
-                Services and these Legal Terms.
-              </li>
-            </ul>
-          </LegalSection>
+                <p>
+                  Information submitted during recruitment is handled in
+                  accordance with our Privacy Policy.
+                </p>
+              </LegalSection>
 
-          <LegalSection id="privacy" title="Privacy Policy">
-            <p>
-              We prioritize data privacy and security. By using the Services,
-              you agree to our{' '}
-              <Link href="/privacy" variant="inlineLink">
-                Privacy Policy
-              </Link>
-              .
-            </p>
-            <ul>
-              <li>The Services are hosted in the United States.</li>
-              <li>Access from other regions transfers your data to the U.S.</li>
-              <li>You consent to U.S. data processing.</li>
-            </ul>
-          </LegalSection>
+              <LegalSection
+                id="intellectual-property"
+                title="Intellectual Property"
+              >
+                <p>
+                  Unless otherwise stated, the Website and its original content,
+                  design, branding, graphics, logos, text, and other materials
+                  are owned by or licensed to Open Heptagon, Inc. and are
+                  protected by applicable intellectual property laws.
+                </p>
 
-          <LegalSection id="ip" title="Intellectual Property Rights">
-            <p>
-              All content, designs, code, trademarks, and logos ("Content") on
-              the Services are owned by openheptagon or its licensors. You may
-              not reproduce, distribute, or create derivative works without our
-              express written permission.
-            </p>
-          </LegalSection>
+                <p>
+                  You may access and use Website content for personal,
+                  informational, and legitimate business purposes.
+                </p>
 
-          <LegalSection id="user-obligations" title="User Obligations">
-            <p>
-              You agree not to misuse the Services, interfere with security,
-              harvest data, or engage in any illegal activity. You are
-              responsible for maintaining the confidentiality of your account
-              credentials.
-            </p>
-          </LegalSection>
+                <p>
+                  You may not reproduce, modify, distribute, publish, sell, or
+                  commercially exploit our content without our prior written
+                  permission, except as permitted by law.
+                </p>
 
-          <LegalSection id="termination" title="Termination">
-            <p>
-              We reserve the right to suspend or terminate your access for
-              violations of these Legal Terms or any harmful conduct. You may
-              also terminate your use by ceasing to access the Services.
-            </p>
-          </LegalSection>
+                <p>
+                  Intellectual property rights relating to client projects,
+                  custom software, and contracted deliverables are governed by
+                  the applicable written agreements.
+                </p>
+              </LegalSection>
 
-          <LegalSection id="liability" title="Limitation of Liability">
-            <p>
-              To the maximum extent permitted by law, openheptagon and its
-              affiliates will not be liable for any direct, indirect,
-              incidental, special, or consequential damages arising out of or in
-              connection with your use of the Services, even if advised of the
-              possibility of such damages.
-            </p>
-            <p>
-              In no event shall openheptagon's total liability to you for all
-              damages, losses, and causes of action exceed the amount paid by
-              you for the Services in the twelve (12) months preceding the
-              claim.
-            </p>
-          </LegalSection>
+              <LegalSection
+                id="privacy"
+                title="Privacy and Personal Information"
+              >
+                <p>
+                  We may collect information when you visit our Website, contact
+                  us, submit a business inquiry, or apply for an opportunity.
+                </p>
 
-          <LegalSection id="indemnification" title="Indemnification">
-            <p>
-              You agree to indemnify, defend, and hold harmless openheptagon,
-              its officers, directors, managers, employees, and agents from and
-              against all claims, damages, losses, liabilities, costs, and
-              expenses (including reasonable attorneys' fees) arising from your
-              (a) breach of these Terms, (b) violation of any law or rights of a
-              third party, or (c) use of the Services.
-            </p>
-          </LegalSection>
+                <p>
+                  Personal information may include your name, email address,
+                  phone number, professional background, resume, employment
+                  information, and other information you choose to provide.
+                </p>
 
-          <LegalSection id="third-party" title="Third-Party Links & Content">
-            <p>
-              The Services may include links to third-party websites. We are not
-              responsible for their content or practices. Access them at your
-              own risk.
-            </p>
-          </LegalSection>
+                <p>
+                  We handle personal information in accordance with our Privacy
+                  Policy, which explains how information is collected, used,
+                  stored, and shared.
+                </p>
 
-          <LegalSection id="warranties" title="Disclaimer of Warranties">
-            <p>
-              The Services are provided "AS IS" without warranties of any kind.
-              openheptagon disclaims all express and implied warranties to the
-              fullest extent permitted by law.
-            </p>
-            <p>
-              We do not guarantee that the Services will be uninterrupted,
-              secure, or error-free. You assume all risks associated with your
-              use of the Services.
-            </p>
-          </LegalSection>
+                <p>
+                  Please review our{' '}
+                  <Link href="/privacy-policy">Privacy Policy</Link> for
+                  additional information.
+                </p>
+              </LegalSection>
 
-          <LegalSection id="governing-law" title="Governing Law & Arbitration">
-            <p>
-              These Terms are governed by the laws of the State of Mississippi
-              without regard to conflict-of-law principles. Any dispute arising
-              under or relating to these Terms shall be resolved by binding
-              arbitration in Mississippi, in accordance with the rules of the
-              American Arbitration Association.
-            </p>
-          </LegalSection>
+              <LegalSection
+                id="third-party"
+                title="Third-Party Services and Links"
+              >
+                <p>
+                  Our Website may contain links to third-party websites,
+                  platforms, or services. These resources may be provided for
+                  convenience or to support communication and business
+                  activities.
+                </p>
 
-          <LegalSection id="code-of-conduct" title="Code of Conduct">
-            <p>
-              By using our Services, you agree to adhere to our Code of Conduct
-              to ensure a positive and respectful environment for all users.
-              This Code of Conduct applies to all interactions within our
-              Services, including but not limited to forums, comments, and
-              community spaces.
-            </p>
-            <p>
-              We expect all users to follow these guidelines regarding
-              Appropriate Conduct and{' '}
-              <Link href="#prohibited" variant="inlineLink">
-                Prohibited Activity
-              </Link>{' '}
-              when engaging with our community:
-            </p>
-            <ul>
-              <li>
-                Be respectful and inclusive; harassment or hate speech will not
-                be tolerated.
-              </li>
-              <li>
-                Use appropriate language; avoid offensive or inappropriate
-                content.
-              </li>
-              <li>No spamming, trolling, or malicious behavior.</li>
-              <li>
-                Share constructive feedback; do not engage in personal attacks.
-              </li>
-              <li>
-                Respect privacy; do not share personal data without consent.
-              </li>
-              <li>
-                Immediately report violations by contacting us at{' '}
-                <Link href="mailto:hey@sanfor.dev" variant="inlineLink">
-                  hey@sanfor.dev
-                </Link>
-                .
-              </li>
-            </ul>
-          </LegalSection>
+                <p>
+                  Open Heptagon does not control and is not responsible for the
+                  content, policies, security, or practices of third-party
+                  websites or services.
+                </p>
 
-          <LegalSection id="legal-disclaimer" title="Legal Disclaimer">
-            <p>
-              The information provided on our Site and through our Services is
-              for general informational purposes only and does not constitute
-              legal, financial, or professional advice. You should consult a
-              qualified professional before making any decisions based on this
-              information.
-            </p>
-          </LegalSection>
+                <p>
+                  Your use of third-party services is subject to their own terms
+                  and privacy policies.
+                </p>
+              </LegalSection>
 
-          <LegalSection
-            id="severability-entire-agreement"
-            title="Severability & Entire Agreement"
-          >
-            <p>
-              If any provision of these Terms is held invalid or unenforceable,
-              the remainder will remain in full force and effect. These Terms
-              constitute the entire agreement between you and openheptagon
-              regarding the Services and supersede all prior agreements.
-            </p>
-          </LegalSection>
+              <LegalSection
+                id="availability"
+                title="Website Availability and Modifications"
+              >
+                <p>
+                  We aim to keep our Website accessible and its information
+                  reasonably current. However, we do not guarantee
+                  uninterrupted, error-free, or continuous availability.
+                </p>
 
-          <LegalSection id="contact" title="Contact Us">
-            <p>
-              For questions about these Terms, please email us at{' '}
-              <Link href="mailto:hey@sanfor.dev" variant="inlineLink">
-                hey@sanfor.dev
-              </Link>
-              .
-            </p>
-          </LegalSection>
+                <p>
+                  We may update, modify, suspend, or discontinue any part of the
+                  Website or its content at any time.
+                </p>
 
-          <LegalSection
-            id="modifications"
-            title="Modifications and Interruptions"
-          >
-            <p>
-              We may change or remove any part of the Services or these Legal
-              Terms at any time without notice.
-            </p>
-            <ul>
-              <li>
-                We do not guarantee constant availability of the Services.
-              </li>
-              <li>We are not liable for any interruptions or delays.</li>
-            </ul>
-          </LegalSection>
+                <p>
+                  We may also revise these Terms from time to time. Updated
+                  Terms will be published on this page with a revised update
+                  date.
+                </p>
+              </LegalSection>
 
-          <LegalSection
-            id="electronic-communications"
-            title="Electronic Communications"
-          >
-            <p>
-              By using our Services, you consent to receive electronic
-              communications from us. These communications may include notices,
-              disclosures, and other information required by law. You agree that
-              any notices, agreements, disclosures, or other communications that
-              we send to you electronically will satisfy any legal communication
-              requirements, including that the communications be in writing.
-            </p>
-          </LegalSection>
+              <LegalSection id="disclaimers" title="Disclaimers">
+                <p>
+                  The Website and its content are provided on an &quot;as
+                  is&quot; and &quot;as available&quot; basis, to the extent
+                  permitted by applicable law.
+                </p>
 
-          <LegalSection id="miscellaneous" title="Miscellaneous">
-            <p>
-              These Legal Terms and any policies or operating rules posted by us
-              on the Services or in respect to the Services constitute the
-              entire agreement and understanding between you and us. Our failure
-              to exercise or enforce any right or provision of these Legal Terms
-              shall not operate as a waiver of such right or provision.
-            </p>
-            <p>
-              These Legal Terms operate to the fullest extent permissible by
-              law. We may assign any or all of our rights and obligations to
-              others at any time. We shall not be responsible or liable for any
-              loss, damage, delay, or failure to act caused by any cause beyond
-              our reasonable control.
-            </p>
-            <p>
-              If any provision or part of a provision of these Legal Terms is
-              determined to be unlawful, void, or unenforceable, that provision
-              or part of the provision is deemed severable from these Legal
-              Terms and does not affect the validity and enforceability of any
-              remaining provisions.
-            </p>
-          </LegalSection>
+                <p>
+                  While we make reasonable efforts to provide useful and
+                  accurate information, we do not guarantee that all Website
+                  content is complete, current, accurate, or suitable for every
+                  purpose.
+                </p>
 
-          <LegalSection
-            id="california-users"
-            title="California Users and Residents"
-          >
-            <p>
-              If any complaint with us is not satisfactorily resolved, you can
-              contact the Complaint Assistance Unit of the Division of Consumer
-              Services of the California Department of Consumer Affairs in
-              writing at 1625 North Market Blvd., Suite N 112, Sacramento,
-              California 95834 or by telephone at (800) 952-5210 or (916)
-              445-1254.
-            </p>
-          </LegalSection>
+                <p>
+                  Information about services and opportunities on the Website is
+                  general information and does not create a commitment to
+                  provide services, make an employment offer, or enter into a
+                  business relationship.
+                </p>
+              </LegalSection>
 
-          <LegalSection id="user-data" title="User Data">
-            <p>
-              We will maintain certain data that you transmit to the Services
-              for the purpose of managing the performance of the Services, as
-              well as data relating to your use of the Services. Although we
-              perform regular routine backups of data, you are solely
-              responsible for all data that you transmit or that relates to any
-              activity you have undertaken using the Services.
-            </p>
-            <p>
-              You agree that we shall have no liability to you for any loss or
-              corruption of any such data, and you hereby waive any right of
-              action against us arising from any such loss or corruption of such
-              data.
-            </p>
-          </LegalSection>
+              <LegalSection id="liability" title="Limitation of Liability">
+                <p>
+                  To the maximum extent permitted by applicable law, Open
+                  Heptagon, Inc. and its officers, employees, and
+                  representatives will not be liable for indirect, incidental,
+                  special, consequential, or punitive damages arising from or
+                  related to your use of, or inability to use, the Website.
+                </p>
 
-          <LegalSection id="final-note" title="Final Note">
-            <p>
-              These Legal Terms have been customized for openheptagon's specific
-              needs and services. For questions about these terms or our
-              services, please contact us at{' '}
-              <Link href="mailto:hey@sanfor.dev" variant="inlineLink">
-                hey@sanfor.dev
-              </Link>
-              .
-            </p>
-          </LegalSection>
-        </LegalSections>
-      </article>
+                <p>
+                  Nothing in these Terms excludes or limits liability that
+                  cannot legally be excluded or limited under applicable law.
+                </p>
+              </LegalSection>
+
+              <LegalSection id="indemnification" title="Indemnification">
+                <p>
+                  To the extent permitted by applicable law, you agree to be
+                  responsible for losses, claims, and reasonable expenses
+                  arising from your unlawful use of the Website, violation of
+                  these Terms, or infringement of another person's rights.
+                </p>
+
+                <p>
+                  This provision does not apply to the extent a claim results
+                  from conduct for which applicable law does not permit you to
+                  be held responsible.
+                </p>
+              </LegalSection>
+
+              <LegalSection id="termination" title="Termination">
+                <p>
+                  We may restrict or suspend access to the Website where
+                  reasonably necessary to protect our systems, users, business
+                  operations, or legal interests.
+                </p>
+
+                <p>
+                  You may stop using the Website at any time. Provisions that by
+                  their nature should continue after use ends will remain
+                  applicable.
+                </p>
+              </LegalSection>
+
+              <LegalSection
+                id="governing-law"
+                title="Governing Law and Dispute Resolution"
+              >
+                <p>
+                  These Terms and disputes relating to Website use are subject
+                  to applicable laws and legal requirements.
+                </p>
+
+                <p>
+                  The governing law, venue, and dispute resolution procedures
+                  applicable to these Terms must be determined in accordance
+                  with the company's legal status and applicable law.
+                </p>
+
+                <p>
+                  Nothing in this section limits any rights that cannot be
+                  waived under applicable law.
+                </p>
+              </LegalSection>
+
+              <LegalSection
+                id="california"
+                title="California-Specific Provisions"
+              >
+                <p>
+                  Open Heptagon is headquartered in San Jose, California.
+                  Certain California laws may apply to our Website, services,
+                  and interactions with users.
+                </p>
+
+                <p>
+                  Nothing in these Terms is intended to waive or limit rights
+                  provided to users under applicable California or federal law.
+                </p>
+
+                <p>
+                  For information about how we collect and use personal
+                  information, please review our Privacy Policy.
+                </p>
+              </LegalSection>
+
+              <LegalSection id="contact" title="Contact Information">
+                <p>
+                  If you have questions about these Terms of Service, please
+                  contact us:
+                </p>
+
+                <address className="not-italic">
+                  <strong>Open Heptagon, Inc.</strong>
+                  <br />
+                  1900 Camden Avenue, Suite 101
+                  <br />
+                  San Jose, CA 95124
+                  <br />
+                  United States
+                  <br />
+                  Website:{' '}
+                  <Link href="https://openheptagon.com">openheptagon.com</Link>
+                  <br />
+                  Email:{' '}
+                  <Link href="mailto:jake@openheptagon.com">
+                    jake@openheptagon.com
+                  </Link>
+                </address>
+              </LegalSection>
+            </LegalSections>
+          </div>
+        </div>
+      </main>
     </PageWrapper>
   );
 }

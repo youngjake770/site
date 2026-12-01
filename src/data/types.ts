@@ -127,3 +127,23 @@ export interface Career {
   requirements: string[];
   applyUrl?: string;
 }
+
+export interface Opportunity {
+  id: string;
+  title: string;
+  level: string;
+  location: string;
+  workType: string;
+  employmentType: string;
+  category: string;
+  icon: string;
+  description: string;
+  compensation: string;
+  overview: string;
+  responsibilities: string[];
+  requirements: string[];
+  niceToHave: string[];
+  benefits: string[];
+  applicationNote: string;
+  searchTerms?: string[];
+}
