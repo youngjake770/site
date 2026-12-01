@@ -1,5 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Poppins, Montserrat } from 'next/font/google';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
+
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/500.css';
+import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/700.css';
 
 import { Toaster } from 'sonner';
 import { domains } from '@/config/domains';
@@ -11,22 +19,6 @@ import Footer from '@/components/footer';
 import Head from 'next/head';
 import OrganizationSchema from '@/components/structured-data/OrganizationSchema';
 import './globals.css';
-
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-poppins',
-  fallback: ['Roboto', 'Fira Sans', '-apple-system', 'sans-serif'],
-});
-
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-montserrat',
-  fallback: ['Poppins', 'Roboto', 'Fira Sans', '-apple-system', 'sans-serif'],
-});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -46,8 +38,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </Head>
       <body
         className={cn(
-          poppins.variable,
-          montserrat.variable,
           'min-w-full min-h-screen bg-white dark:bg-slate-900',
           'text-primary dark:text-slate-50 font-sans antialiased'
         )}
