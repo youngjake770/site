@@ -1,10 +1,10 @@
 ---
 title: 'Tailwind CSS Best Practices for Enterprise Projects'
-publishedAt: '2025-04-03'
+publishedAt: '2025-04-09'
 summary: 'A comprehensive guide to organizing and scaling Tailwind CSS in large enterprise applications with component patterns and performance optimization.'
 image: '/blog/tailwind-best-practices.webp'
 author: { name: 'Lucas Parker', image: '/team/default.png' }
-tags: ['tailwind', 'css', 'ui/ux', 'patterns', 'performance']
+tags: ['tailwind', 'css', 'ui/ux', 'patterns']
 ---
 
 Tailwind CSS transforms how we style digital experiences—like cultivating a well-tended garden where every utility class has its purpose.

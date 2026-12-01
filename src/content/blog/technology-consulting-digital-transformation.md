@@ -1,6 +1,6 @@
 ---
 title: 'The Role of Technology Consulting in Digital Transformation'
-publishedAt: '2026-04-07'
+publishedAt: '2024-08-22'
 summary: 'Understand how technology consulting helps organizations evaluate existing systems, identify opportunities, plan improvements, and implement practical digital solutions.'
 image: '/blog/technology-consulting-digital-transformation.webp'
 author: { name: 'Rebecca H. White', image: '/team/rebecca.png' }

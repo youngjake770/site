@@ -1,6 +1,6 @@
 ---
 title: 'Why Software Maintenance Matters Long After Application Launch'
-publishedAt: '2026-05-12'
+publishedAt: '2025-08-12'
 summary: 'Learn why software maintenance, security updates, performance monitoring, and continuous improvements are essential to keeping business applications reliable.'
 image: '/blog/software-maintenance-after-launch.webp'
 author: { name: 'Alex Huang', image: '/team/alex.png' }

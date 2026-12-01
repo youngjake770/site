@@ -1,6 +1,8 @@
 'use client';
 
+import { Icon } from '@/components/ui/icon';
 import { opportunities } from '@/data/careers';
+import { SendIcon } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 
 interface ApplicationResponse {
@@ -312,7 +314,7 @@ export default function ApplicationForm({
                 className="inline-flex w-full items-center justify-center rounded-lg bg-indigo-700 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-indigo-800 focus:outline-none focus:ring-4 focus:ring-indigo-600/20 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-52"
               >
                 {submitting ? 'Submitting...' : 'Submit Application'}
-                {!submitting && <span className="ml-2">→</span>}
+                {!submitting && <Icon name="Send" className="ml-2" size={20} />}
               </button>
 
               <p className="mt-4 text-xs leading-5 text-slate-500">

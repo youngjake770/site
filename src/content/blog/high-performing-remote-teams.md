@@ -1,6 +1,6 @@
 ---
 title: 'Building High-Performing Remote Technology Teams'
-publishedAt: '2026-08-18'
+publishedAt: '2024-11-18'
 summary: 'Discover practical ways to organize distributed technology teams, establish accountability, improve communication, and maintain consistent project delivery.'
 image: '/blog/high-performing-remote-teams.webp'
 author: { name: 'Alex Huang', image: '/team/alex.png' }

@@ -1,10 +1,10 @@
 ---
 title: 'Getting Started with Next.js'
-publishedAt: '2025-06-02'
+publishedAt: '2025-01-20'
 summary: 'A beginner-friendly guide to setting up a Next.js project with TypeScript, App Router, and modern best practices.'
 image: '/blog/getting-started-with-nextjs.webp'
 author: { name: 'Sophia Mitchell', image: '/team/default.png' }
-tags: ['next.js', 'beginner', 'typescript', 'best practices']
+tags: ['next.js', 'beginner', 'typescript', 'best practices', 'technical guide']
 ---
 
 There's something refreshing about starting a new Next.js project—like stepping into a vibrant garden full of potential.

@@ -424,22 +424,6 @@ export const BlogHighlightSection = () => (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
             <ImageCard
-              title="Talent Has No Borders"
-              description="A compelling article about global talent, geographical barriers, and why companies should look beyond their local markets."
-              image="/blog/blog_talent-without-borders.png"
-              tags={[
-                'Global Talent',
-                'IT Recruitment',
-                'Remote Work',
-                'Talent Acquisition',
-                'Career Opportunities',
-              ]}
-              link="/blog/framer-motion-animations"
-            />
-          </div>
-
-          <div>
-            <ImageCard
               title="Beyond the Code"
               description="An article explaining why successful software development starts with understanding business needs, not simply writing code."
               image="/blog/blog_beyond-the-code.png"
@@ -450,7 +434,22 @@ export const BlogHighlightSection = () => (
                 'IT Consulting',
                 'Software Engineering',
               ]}
-              link="/blog/tailwind-best-practices"
+              link="/blog/beyond-the-code"
+            />
+          </div>
+          <div>
+            <ImageCard
+              title="Talent Has No Borders"
+              description="A compelling article about global talent, geographical barriers, and why companies should look beyond their local markets."
+              image="/blog/blog_talent-without-borders.png"
+              tags={[
+                'Global Talent',
+                'IT Recruitment',
+                'Remote Work',
+                'Talent Acquisition',
+                'Career Opportunities',
+              ]}
+              link="/blog/talent-has-no-borders"
             />
           </div>
         </div>

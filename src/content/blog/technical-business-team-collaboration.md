@@ -1,6 +1,6 @@
 ---
 title: 'Building Better Collaboration Between Technical and Business Teams'
-publishedAt: '2026-03-17'
+publishedAt: '2026-09-21'
 summary: 'Discover how shared objectives, clear requirements, effective communication, and structured feedback improve collaboration between business stakeholders and technical teams.'
 image: '/blog/technical-business-team-collaboration.webp'
 author: { name: 'Anna Boyajyan', image: '/team/anna.png' }

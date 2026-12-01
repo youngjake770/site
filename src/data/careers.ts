@@ -107,11 +107,11 @@ export const inputClass =
 export const opportunities: Opportunity[] = [
   {
     id: 'business-development',
-    title: 'Business Development',
-    level: 'Senior',
+    title: 'VP of Business Development',
+    level: 'Manager / Director',
     location: 'Worldwide',
-    workType: 'Remote',
-    employmentType: 'Flexible engagement',
+    workType: 'On-site / Remote ',
+    employmentType: 'Full-time',
     category: 'Business',
     icon: 'Handshake',
     description:
@@ -159,12 +159,12 @@ export const opportunities: Opportunity[] = [
   },
 
   {
-    id: 'senior-software-engineer',
-    title: 'Senior Software Engineer',
-    level: 'Senior',
-    location: 'Location eligibility to be confirmed',
-    workType: 'Remote',
-    employmentType: 'Project-based / Contract',
+    id: 'principle-software-engineer',
+    title: 'Principle Software Engineer',
+    level: 'principle / staff',
+    location: 'California, United States (Remote or On-site)',
+    workType: 'On-site / Remote',
+    employmentType: 'Full-time',
     category: 'Technology',
     icon: 'Code2',
     description:
@@ -217,7 +217,7 @@ export const opportunities: Opportunity[] = [
     id: 'it-operations-coordinator',
     title: 'IT & Operations Coordinator',
     level: 'Contract · Part-time',
-    location: 'Mexico, Argentina, and other Latin American countries',
+    location: 'United States, Latin America',
     workType: 'Remote',
     employmentType: 'Independent Contractor · Part-time',
     category: 'Operations',
@@ -273,7 +273,7 @@ export const opportunities: Opportunity[] = [
     id: 'talent-partner',
     title: 'Talent Partner',
     level: 'Contract · Part-time',
-    location: 'Mexico, Argentina, and other Latin American countries',
+    location: 'United States, Latin America & Europe',
     workType: 'Remote',
     employmentType: 'Independent Contractor · Part-time',
     category: 'Recruitment',
@@ -325,10 +325,10 @@ export const opportunities: Opportunity[] = [
   },
 
   {
-    id: 'full-stack-developer',
-    title: 'Full-Stack Developer',
-    level: 'Mid-Senior',
-    location: 'Worldwide',
+    id: 'senior-software-engineer',
+    title: 'Senior Software Engineer',
+    level: 'Senior',
+    location: 'United States, India, Parkistan, and other countries',
     workType: 'Remote',
     employmentType: 'Project-based / Contract',
     category: 'Software Development',

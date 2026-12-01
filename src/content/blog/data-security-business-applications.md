@@ -1,6 +1,6 @@
 ---
 title: 'Data Security Considerations for Modern Business Applications'
-publishedAt: '2026-02-10'
+publishedAt: '2026-07-09'
 summary: 'Explore important data security practices for business applications, including access management, encryption, secure development, monitoring, and operational controls.'
 image: '/blog/data-security-business-applications.webp'
 author: { name: 'Xavier Sun', image: '/team/xavier.png' }

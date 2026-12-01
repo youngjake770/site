@@ -1,6 +1,6 @@
 ---
 title: 'The Future of Global IT Staffing: Connecting Talent Across Borders'
-publishedAt: '2026-10-15'
+publishedAt: '2025-12-08'
 summary: 'Explore how global talent networks, remote collaboration, and evolving hiring strategies are changing the way companies build technology teams.'
 image: '/blog/global-it-staffing.webp'
 author: { name: 'Xavier Sun', image: '/team/xavier.png' }

@@ -1,6 +1,6 @@
 ---
 title: 'From Business Idea to SaaS Product: A Practical Development Roadmap'
-publishedAt: '2026-09-22'
+publishedAt: '2026-10-14'
 summary: 'Learn how to transform a business concept into a reliable SaaS application through requirements analysis, architecture, development, testing, and continuous improvement.'
 image: '/blog/business-idea-to-saas.png'
 author: { name: 'James S. Ohep', image: '/team/james.png' }

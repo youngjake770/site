@@ -1,6 +1,6 @@
 ---
 title: 'Creating Fluid Animations with Framer Motion'
-publishedAt: '2025-07-01'
+publishedAt: '2026-05-11'
 summary: 'Learn how to create smooth, engaging animations in React applications using Framer Motion with practical examples and best practices.'
 image: '/blog/framer-motion-animations.webp'
 author: { name: 'Daniel Foster', image: '/team/default.png' }

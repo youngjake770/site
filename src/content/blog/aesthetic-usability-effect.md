@@ -1,6 +1,6 @@
 ---
 title: 'Embracing the Aesthetic-Usability Effect: Beauty Meets Function in UX'
-publishedAt: '2025-11-15'
+publishedAt: '2024-11-18'
 summary: 'A personal dive into the Aesthetic-Usability Effect from The Laws of UX—exploring how beautiful design tricks our brains into loving usability.'
 image: '/blog/aesthetic-usability-effect.webp'
 author: { name: 'Ethan Brooks', image: '/team/default.png' }

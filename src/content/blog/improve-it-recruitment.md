@@ -1,6 +1,6 @@
 ---
 title: 'How to Improve the IT Recruitment Process Without Compromising Quality'
-publishedAt: '2026-06-09'
+publishedAt: '2025-10-20'
 summary: 'Explore practical recruitment strategies that help organizations identify qualified technology professionals, improve candidate experience, and make better hiring decisions.'
 image: '/blog/improve-it-recruitment.webp'
 author: { name: 'Ruth Huang', image: '/team/ruth.png' }

@@ -1,20 +1,22 @@
 import { notFound } from 'next/navigation';
-import { caseStudies } from '@/data';
 import { Metadata } from 'next';
 import { CaseStudyLayout, CaseStudyNav } from './components';
 import { Suspense } from 'react';
 import { Shimmer } from '@ui/shimmer';
 import PageWrapper from '@/components/PageWrapper';
 import { DescriptionCard } from '@/components/DescriptionCard';
+import { validatedCaseStudies } from '@/data/case_studies';
 
 export async function generateStaticParams(): Promise<{ id: string }[]> {
-  return caseStudies.map((study) => ({
+  return validatedCaseStudies.map((study) => ({
     id: study.id,
   }));
 }
 
 export async function generateMetadata({ params }: any): Promise<Metadata> {
-  const caseStudy = caseStudies.find((study) => study.id === params.id);
+  const caseStudy = validatedCaseStudies.find(
+    (study) => study.id === params.id
+  );
 
   if (!caseStudy) {
     return {
@@ -59,7 +61,9 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
 }
 
 export default async function CaseStudyPage({ params }: any) {
-  const caseStudy = caseStudies.find((study) => study.id === params.id);
+  const caseStudy = validatedCaseStudies.find(
+    (study) => study.id === params.id
+  );
 
   if (!caseStudy) {
     notFound();

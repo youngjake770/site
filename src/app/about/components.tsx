@@ -31,20 +31,6 @@ export const AboutSection = () => {
         'p-0 sm:p-8 lg:p-10'
       )}
     >
-      {/* Hero section with image and icons */}
-      <div className="group relative h-64 sm:h-72 md:h-80 lg:h-96 overflow-hidden rounded-lg">
-        <div className="absolute inset-0 opacity-50 blur-[2px] transition-all duration-700 ease-out group-hover:opacity-100 group-hover:blur-none group-hover:scale-150">
-          <Image
-            src="/images/About us-2.png"
-            alt="Modern development workspace"
-            fill
-            sizes="(max-width: 768px) 100vw, 75vw"
-            priority
-            className="object-cover"
-          />
-        </div>
-      </div>
-
       <div className="mb-10 lg:mb-14">
         <h3 className="text-2xl md:text-3xl font-bold mb-4">📖 Our Story</h3>
         <div className="max-w-3xl space-y-4 text-base leading-relaxed text-slate-700 md:text-lg dark:text-slate-300">

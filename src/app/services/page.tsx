@@ -1,6 +1,9 @@
 import { Metadata } from 'next';
 import { ServicesMainContent, ServicesSidebar } from './components';
 import PageWrapper from '@/components/PageWrapper';
+import ImageWithFallback from '@/components/image';
+import { HeroComponent } from '@/components/hero/hero_component';
+import { hero_component } from '@/data';
 
 export const metadata: Metadata = {
   title: 'Our Services | openheptagon',
@@ -43,16 +46,12 @@ export const revalidate = 3600; // Revalidate every hour
 export default function ServicesRoute() {
   return (
     <PageWrapper>
-      <header className="mb-12 lg:mb-16">
-        <h1 className="text-4xl lg:text-5xl font-bold tracking-tight mb-4 text-center lg:text-left">
-          Our Services
-        </h1>
-        <p className="text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto lg:mx-0 text-center lg:text-left">
-          Open Heptagon provides IT staffing, custom software development, and
-          technology consulting services, connecting businesses with the right
-          talent and practical technology solutions to meet their needs.
-        </p>
-      </header>
+      <HeroComponent
+        imagesrc={hero_component.services.imagesrc}
+        label={hero_component.services.label}
+        heading={hero_component.services.heading}
+        description={hero_component.services.description}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
         <ServicesMainContent />

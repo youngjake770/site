@@ -1,7 +1,7 @@
 'use client';
 
 import Image, { ImageProps } from 'next/image';
-import { useState, forwardRef } from 'react';
+import { useState, useEffect, forwardRef } from 'react';
 
 export interface ImageWithFallbackProps extends Omit<ImageProps, 'alt'> {
   alt: string;
@@ -21,13 +21,17 @@ const ImageWithFallback = forwardRef<HTMLImageElement, ImageWithFallbackProps>(
   ) => {
     const [imgSrc, setImgSrc] = useState(src);
 
+    useEffect(() => {
+      setImgSrc(src);
+    }, [src]);
+
     return (
       <Image
         ref={ref}
         src={imgSrc}
         alt={alt}
         onError={() => setImgSrc(fallbackSrc)}
-        className={`transition-transform duration-500 ease-in-out hover:scale-110 ${className ?? ''}`}
+        className={className}
         {...rest}
       />
     );

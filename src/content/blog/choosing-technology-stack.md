@@ -1,6 +1,6 @@
 ---
 title: 'Choosing the Right Technology Stack for a Business Application'
-publishedAt: '2026-07-14'
+publishedAt: '2026-08-08'
 summary: 'Understand the factors that influence technology stack decisions, from application requirements and scalability to development resources and long-term maintenance.'
 image: '/blog/choosing-technology-stack.webp'
 author: { name: 'James S. Ohep', image: '/team/james.png' }

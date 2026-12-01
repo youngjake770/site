@@ -1,14 +1,11 @@
 import { Suspense } from 'react';
 import { getAllPosts } from './utils';
-import {
-  BlogEngagementSection,
-  BlogHero,
-  FeaturedPost,
-  RecentPosts,
-} from './components';
+import { BlogEngagementSection, FeaturedPost, RecentPosts } from './components';
 import PageWrapper from '@/components/PageWrapper';
 import { Shimmer } from '@ui/shimmer';
 import { Post } from './types';
+import { HeroComponent } from '@/components/hero/hero_component';
+import { hero_component } from '@/data';
 
 // Metadata configuration
 export const metadata = {
@@ -63,7 +60,12 @@ export default async function Blog() {
   return (
     <PageWrapper>
       <Suspense fallback={<Shimmer width="full" height={320} />}>
-        <BlogHero />
+        <HeroComponent
+          imagesrc={hero_component.blog.imagesrc}
+          label={hero_component.blog.label}
+          heading={hero_component.blog.heading}
+          description={hero_component.blog.description}
+        />
       </Suspense>
 
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">

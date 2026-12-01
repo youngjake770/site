@@ -6,8 +6,8 @@ import { ReactNode } from 'react';
 import { Icon, IconName } from '@ui/icon';
 import { defaultImageSizes, generateBlurPlaceholder } from '@/lib/image';
 import { Link } from '@ui/link';
-import { caseStudies } from '@/data';
 import { Button } from '@/components/ui/button';
+import { validatedCaseStudies } from '@/data/case_studies';
 
 interface CaseStudyLayoutProps {
   title: string;
@@ -96,11 +96,14 @@ export function CaseStudyLayout({
 }
 
 export function CaseStudyNav({ currentId }: { currentId: string }) {
-  const currentIndex = caseStudies.findIndex((study) => study.id === currentId);
-  const prevCase = currentIndex > 0 ? caseStudies[currentIndex - 1] : null;
+  const currentIndex = validatedCaseStudies.findIndex(
+    (study) => study.id === currentId
+  );
+  const prevCase =
+    currentIndex > 0 ? validatedCaseStudies[currentIndex - 1] : null;
   const nextCase =
-    currentIndex < caseStudies.length - 1
-      ? caseStudies[currentIndex + 1]
+    currentIndex < validatedCaseStudies.length - 1
+      ? validatedCaseStudies[currentIndex + 1]
       : null;
 
   return (

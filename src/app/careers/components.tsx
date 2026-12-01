@@ -46,7 +46,7 @@ export function ClientCareersSection() {
 
           <h2
             id="opportunities-heading"
-            className="mt-2 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl"
+            className="mt-2 text-2xl font-bold dark:text-slate-300 dark:text-white sm:text-3xl"
           >
             Current Opportunities
           </h2>
@@ -73,7 +73,7 @@ export function ClientCareersSection() {
                 </span>
               </div>
 
-              <h3 className="mt-5 text-xl font-semibold text-slate-900 dark:text-white">
+              <h3 className="mt-5 text-xl font-semibold dark:text-slate-300 dark:text-white">
                 {job.title}
               </h3>
 
@@ -84,14 +84,14 @@ export function ClientCareersSection() {
 
               <div className="mt-6 space-y-2 border-t border-slate-100 pt-5 text-sm dark:border-slate-700">
                 <p className="text-slate-600 dark:text-slate-300">
-                  <strong className="text-slate-800 dark:text-white">
+                  <strong className="dark:text-slate-300 dark:text-white">
                     Location:
                   </strong>{' '}
                   {job.location}
                 </p>
 
                 <p className="text-slate-600 dark:text-slate-300">
-                  <strong className="text-slate-800 dark:text-white">
+                  <strong className="dark:text-slate-300 dark:text-white">
                     Work arrangement:
                   </strong>{' '}
                   {job.workType}

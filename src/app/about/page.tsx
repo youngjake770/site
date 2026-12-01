@@ -5,6 +5,9 @@ import {
   ClientConnectWithUs as ConnectWithUs,
 } from './client-components';
 import { Metadata } from 'next';
+import ImageWithFallback from '@/components/image';
+import { HeroComponent } from '@/components/hero/hero_component';
+import { hero_component } from '@/data';
 
 export const metadata: Metadata = {
   title: 'About Us | openheptagon',
@@ -44,15 +47,13 @@ export const metadata: Metadata = {
 export default function AboutRoute() {
   return (
     <PageWrapper>
-      <header className="mb-5 lg:mb-8">
-        <h1 className="text-4xl lg:text-5xl font-bold tracking-tight mb-4 text-center lg:text-left">
-          About Open Heptagon, Inc
-        </h1>
-        <p className="text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto lg:mx-0 text-center lg:text-left">
-          At Open Heptagon, we connect people, opportunities, and technology to
-          transform business challenges into meaningful possibilities.
-        </p>
-      </header>
+      <HeroComponent
+        imagesrc={hero_component.about.imagesrc}
+        label={hero_component.about.label}
+        heading={hero_component.about.heading}
+        description={hero_component.about.description}
+      />
+
       <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
         <AboutSection />
         <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24 self-start">
