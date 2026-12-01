@@ -5,6 +5,7 @@ import { CaseStudyCard, PortfolioHero } from './components';
 import PageWrapper from '@/components/PageWrapper';
 
 import { ValueProposition } from '../components';
+import ImageWithFallback from '@/components/image';
 
 // Metadata configuration
 export const metadata: Metadata = {
@@ -55,29 +56,41 @@ export default function PortfolioRoute() {
   return (
     <PageWrapper>
       {/* Page Header */}
-      <header>
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-center lg:text-left">
-          Our Case Studies
-        </h1>
+      <section className="group relative mb-16 overflow-hidden rounded-2xl">
+        {/* Background image: zooms in on hover */}
+        <ImageWithFallback
+          src="/case-studies/portfolio.webp"
+          alt="Professionals collaborating in a modern workplace"
+          width={1600}
+          height={700}
+          priority
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+        />
 
-        <div className="flex flex-col lg:flex-row items-center lg:items-start gap-6 lg:gap-10">
-          {/* Description paragraph */}
-          <p
-            className={cn(
-              'text-lg lg:text-xl',
-              'max-w-3xl order-2 lg:order-1',
-              'text-center lg:text-left',
-              'text-slate-600 dark:text-slate-300'
-            )}
-          >
+        {/* Overlay: fades out on hover so the image becomes clear */}
+        <div className="absolute inset-0 bg-slate-900/60 transition-opacity duration-500 group-hover:opacity-0" />
+
+        {/* Content: fades out and drifts slightly on hover */}
+        <header className="relative z-10 px-6 py-16 transition-all duration-500 sm:px-10 sm:py-20 lg:px-16 lg:py-26 group-hover:-translate-y-2 group-hover:opacity-0">
+          <div className="mb-4 flex items-center gap-3">
+            <span className="h-1 w-8 rounded-full bg-indigo-400" />
+            <span className="text-sm font-semibold uppercase tracking-[0.16em] text-indigo-300">
+              Our Case Studies
+            </span>
+          </div>
+
+          <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Where Expertise Meets Execution.
+          </h1>
+
+          <p className="mt-6 max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">
             Explore selected projects that demonstrate how technology,
             collaboration, and practical problem-solving come together. Each
             case study highlights the challenges, approaches, and solutions
             involved in turning ideas into meaningful results.
           </p>
-          <PortfolioHero />
-        </div>
-      </header>
+        </header>
+      </section>
 
       {/* Case Studies Grid */}
       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
