@@ -16,7 +16,7 @@ let config = {
 
   // Keep static generation config
   generateBuildId: async () => {
-    return `build-${new Date().toISOString()}`;
+    return `build-${Date.now()}`;
   },
 
   pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
