@@ -1,12 +1,10 @@
 'use client';
 
-import { Suspense } from 'react';
+import { useState } from 'react';
 import { benefits, features } from '@/data';
 import { Icon } from '@ui/icon';
 import { Link } from '@ui/link';
 import { defaultImageSizes, generateBlurPlaceholder } from '@/lib/image';
-import { Shimmer } from '@ui/shimmer';
-import { CldImage } from 'next-cloudinary';
 import {
   Card,
   CardContent,
@@ -20,66 +18,95 @@ import {
 import { Pill } from '@/components/Pill';
 import Image from 'next/image';
 
-export const HeroSection = () => (
-  <section data-testid="hero-section">
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-      <div className="order-2 lg:order-1">
-        {/* <Pill className="gap-2 px-4 py-2 mb-4">
-          <Icon name="Code" className="w-4 h-4" />
-          <span className="text-sm">React & Next.js Specialists</span>
-        </Pill> */}
+export const HeroSection = () => {
+  const [isImageHovered, setIsImageHovered] = useState(false);
 
-        <h1 className="text-display font-display text-foreground max-w-lg mb-6">
-          Open Possibilities.
-        </h1>
+  return (
+    <section
+      data-testid="hero-section"
+      onMouseLeave={() => setIsImageHovered(false)}
+    >
+      <div
+        className={`grid grid-cols-1 gap-8 lg:gap-12 items-center transition-all duration-500 ease-in-out ${
+          isImageHovered ? 'lg:grid-cols-1' : 'lg:grid-cols-2'
+        }`}
+      >
+        {/* TEXT */}
+        <div
+          className={`transition-all duration-500 ease-in-out ${
+            isImageHovered ? 'hidden' : 'lg:col-start-1 lg:row-start-1'
+          }`}
+        >
+          <h1 className="text-display font-display text-foreground max-w-lg mb-6">
+            Open Possibilities.
+          </h1>
 
-        <p className="text-lg max-w-lg mb-8">
-          Technology. Talent. Business Growth. Open Heptagon helps businesses
-          move forward through technology consulting, software development, and
-          talent solutions.
-        </p>
-
-        <div className="flex flex-col sm:flex-row gap-4">
-          <Link
-            href="/contact"
-            variant="cta"
-            size="lg"
-            aria-label="Get Started with Open Heptagon"
+          <p className="text-lg max-w-lg mb-8">
+            Technology. Talent. Business Growth. Open Heptagon helps businesses
+            move forward through technology consulting, software development,
+            and talent solutions.
+          </p>
+          {/* BUTTONS */}
+          <div
+            className={`flex flex-col sm:flex-row gap-4 ${
+              isImageHovered
+                ? 'lg:col-span-1 lg:row-start-2'
+                : 'lg:col-start-1 lg:row-start-2'
+            }`}
           >
-            Get Started
-            <Icon name="ArrowRight" className="w-4 h-4 ml-2" />
-          </Link>
-          <Link
-            href="/portfolio"
-            variant="outline"
-            size="lg"
-            aria-label="View Open Heptagon's Case Studies"
-          >
-            View Our Products
-          </Link>
+            <Link
+              href="/contact"
+              variant="cta"
+              size="lg"
+              aria-label="Get Started with Open Heptagon"
+            >
+              Get Started
+              <Icon name="ArrowRight" className="w-4 h-4 ml-2" />
+            </Link>
+
+            <Link
+              href="/portfolio"
+              variant="outline"
+              size="lg"
+              aria-label="View Open Heptagon's Products"
+            >
+              View Our Products
+            </Link>
+          </div>
         </div>
-      </div>
 
-      <div className="order-1 lg:order-2">
-        <div className="group relative h-64 sm:h-80 lg:h-96 rounded-2xl overflow-hidden shadow-xl">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/80 to-secondary/20 " />
-
-          <Suspense fallback={<Shimmer height="full" />}>
+        {/* IMAGE */}
+        <div
+          onMouseEnter={() => setIsImageHovered(true)}
+          className={`w-full min-w-0 cursor-pointer ${
+            isImageHovered
+              ? 'lg:col-span-1 lg:row-start-1'
+              : 'lg:col-start-2 lg:row-start-1'
+          }`}
+        >
+          <div
+            className={`group relative w-full overflow-hidden rounded-2xl shadow-xl transition-all duration-500 ease-in-out ${
+              isImageHovered ? 'aspect-video' : 'h-64 sm:h-80 lg:h-96'
+            }`}
+          >
             <Image
               src="/images/home_background.png"
               alt="Xavier's Introduction Speech"
               fill
               priority
-              sizes={defaultImageSizes}
-              className="object-cover opacity-50 blur-md scale-105 transition-all duration-500 ease-out group-hover:blur-none group-hover:scale-125 group-hover:opacity-100"
+              sizes="100vw"
+              className={`object-cover transition-all duration-500 ease-in-out ${
+                isImageHovered
+                  ? 'scale-100 blur-0 opacity-100'
+                  : 'scale-110 blur-md opacity-50'
+              }`}
             />
-          </Suspense>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-);
-
+    </section>
+  );
+};
 export const FeaturesSection = () => (
   <section data-testid="features-section">
     <div className="w-full">
