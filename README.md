@@ -20,7 +20,7 @@ A modern, responsive website built with Next.js for openheptagon Consulting, sho
 - **Form Handling:** React Hook Form
 - **Development:** TypeScript
 - **Testing:** Jest & React Testing Library
-- **Deployment:** Vercel
+- **Deployment:** Cloudflare
 
 ## 🚦 Getting Started
 
@@ -88,7 +88,7 @@ The project uses GitHub Actions for CI/CD:
 - Automated testing on pull requests
 - Code quality checks with ESLint
 - Type checking with TypeScript
-- Automated deployments to Vercel
+- Automated deployments to Cloudflare
 
 ## 📝 License
 
@@ -109,5 +109,5 @@ For support or questions, please email [hey@sanfor.dev](mailto:hey@sanfor.dev)
 ## 🙏 Acknowledgments
 
 - Next.js team for the amazing framework
-- Vercel for hosting and deployment
+- Cloudflare for hosting and deployment
 - All contributors and team members
