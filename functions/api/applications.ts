@@ -60,6 +60,7 @@ export async function onRequestPost({
     const phone = String(form.get('phone') || '').trim();
     const linkedin = String(form.get('linkedin') || '').trim();
     const position = String(form.get('position') || '').trim();
+    const location = String(form.get('location') || '').trim();
 
     // Honeypot spam protection
     const website = String(form.get('website') || '').trim();
@@ -69,13 +70,23 @@ export async function onRequestPost({
     }
 
     // Required fields
-    if (!fullName || !email || !phone || !position) {
+    if (!fullName || !email || !phone || !position || !location) {
       return json({ error: 'Please complete all required fields.' }, 400);
     }
 
     // Email validation
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return json({ error: 'Please enter a valid email address.' }, 400);
+    const phoneDigits = phone.replace(/\D/g, '');
+
+    if (
+      !/^[+()\d\s.-]+$/.test(phone) ||
+      phoneDigits.length < 7 ||
+      phoneDigits.length > 15
+    ) {
+      return json({ error: 'Please enter a valid phone number.' }, 400);
+    }
+
+    if (fullName.length < 2 || location.length < 2) {
+      return json({ error: 'Please check your name and location.' }, 400);
     }
 
     // Field length validation
@@ -84,17 +95,44 @@ export async function onRequestPost({
       email.length > 254 ||
       phone.length > 50 ||
       position.length > 150 ||
+      location.length > 150 ||
       linkedin.length > 500
     ) {
       return json({ error: 'One or more fields are too long.' }, 400);
     }
 
     // LinkedIn validation
-    if (
-      linkedin &&
-      !/^https:\/\/(www\.)?linkedin\.com\/(in|pub)\//i.test(linkedin)
-    ) {
-      return json({ error: 'Please enter a valid LinkedIn profile URL.' }, 400);
+    // LinkedIn validation
+    if (linkedin) {
+      try {
+        const url = new URL(linkedin);
+
+        if (
+          url.protocol !== 'https:' ||
+          !['linkedin.com', 'www.linkedin.com'].includes(url.hostname) ||
+          !/^\/(in|pub)\/[^/]+\/?$/.test(url.pathname)
+        ) {
+          return json(
+            { error: 'Please enter a valid LinkedIn profile URL.' },
+            400
+          );
+        }
+      } catch {
+        return json(
+          { error: 'Please enter a valid LinkedIn profile URL.' },
+          400
+        );
+      }
+    }
+
+    // Location format validation
+    const locationParts = location.split(',').map((part) => part.trim());
+
+    if (locationParts.length < 2 || locationParts.some((part) => !part)) {
+      return json(
+        { error: 'Please enter your location in City, Country format.' },
+        400
+      );
     }
 
     const resume = form.get('resume');
@@ -139,6 +177,7 @@ export async function onRequestPost({
       ['Full name', fullName],
       ['Email address', email],
       ['Phone number', phone],
+      ['Location', location],
       ['LinkedIn', linkedin || 'Not provided'],
       ['Position applied for', position],
     ];

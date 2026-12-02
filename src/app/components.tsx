@@ -190,14 +190,14 @@ export function ProjectShowcase() {
         <ImageCard
           title="Fourth Party"
           description="An innovative platform designed to simplify mediation with clarity and purpose."
-          image="/images/pic13.webp"
+          image="/case-studies/portfolio_1.png"
           tags={['React', 'Modern UI', 'CRM']}
           link="/portfolio/fourth-party"
         />
         <ImageCard
           title="Room in the Inn Memphis"
           description="A complete redesign crafted to uplift community impact through empathy and user-first design."
-          image="/images/pic10.webp"
+          image="/case-studies/portfolio_5.png"
           tags={['CMS', 'JavaScript']}
           link="/portfolio/room-in-the-inn-memphis"
         />

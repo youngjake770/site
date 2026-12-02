@@ -159,9 +159,9 @@ export const opportunities: Opportunity[] = [
   },
 
   {
-    id: 'principle-software-engineer',
-    title: 'Principle Software Engineer',
-    level: 'principle / staff',
+    id: 'principal-software-engineer',
+    title: 'Principal Software Engineer',
+    level: 'Principal / Staff',
     location: 'California, United States (Remote or On-site)',
     workType: 'On-site / Remote',
     employmentType: 'Full-time',

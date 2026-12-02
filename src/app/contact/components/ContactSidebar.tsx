@@ -42,7 +42,7 @@ export function ContactSidebar() {
           content={
             <Link
               href="mailto:jake@openheptagon.com"
-              aria-label="Click here to open a new email to hey@sanfor.dev"
+              aria-label="Click here to open a new email to jake@openheptagon.com"
               noButtonWrapper
             >
               jake@openheptagon.com
@@ -57,7 +57,7 @@ export function ContactSidebar() {
           content={
             <Link
               href="tel:+16502603527"
-              aria-label="If you're on a mobile device, click here to call our number: 662-312-6815"
+              aria-label="If you're on a mobile device, click here to call our number: (650) 260-3527"
               noButtonWrapper
             >
               (650) 260-3527

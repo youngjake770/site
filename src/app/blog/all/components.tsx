@@ -30,7 +30,10 @@ export const BlogLibraryCard = ({
       variant="inlineLink"
       aria-label={`Read ${title}`}
     >
-      <Card>
+      <Card
+        className="h-full w-full lg:h-full lg:w-fit"
+        style={{ boxShadow: '6px 6px 6px rgba(0, 0, 0, 0.1)' }}
+      >
         <CardMediaContent className="h-48 rounded-tl-xl rounded-tr-xl overflow-hidden">
           <CardMedia src={image} alt={title} />
         </CardMediaContent>

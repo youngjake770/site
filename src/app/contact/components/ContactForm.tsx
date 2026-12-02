@@ -1,51 +1,54 @@
 'use client';
 
-// import { useForm, ValidationError, FormspreeProvider } from '@formspree/react';
+import { useState } from 'react';
 import { cn } from '@/lib/utils';
-import { FieldError, useForm } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Button } from '@ui/button';
 import { Link } from '@ui/link';
 import { FormField, ValidationError } from './FormField';
 import { Icon } from '@ui/icon';
-import { useSubmit } from '@formspree/react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const formSchema = z.object({
   name: z
     .string()
+    .trim()
     .min(3, 'Name is required')
-    .refine((name) => name.split(' ').length >= 2, {
+    .refine((name) => name.split(/\s+/).length >= 2, {
       message: 'Please enter your full name',
     }),
-  email: z.string().email('Please enter a valid email address'),
+
+  email: z.string().trim().email('Please enter a valid email address'),
+
   company: z.string().optional(),
+
   subject: z.string().min(1, 'Subject is missing'),
+
   message: z
     .string()
+    .trim()
     .min(10, 'Message must be at least 10 characters')
-    .max(5000, 'Message must be less than 5000 characters')
-    .refine((message) => message.trim() !== '', {
-      message: 'Message cannot be empty',
-    })
-    .refine((message) => !message.toLowerCase().includes('<script>'), {
-      message: 'Message contains invalid content',
-    }),
+    .max(5000, 'Message must be less than 5000 characters'),
+
   privacy: z.boolean().refine((val) => val === true, {
     message: 'You must agree to the privacy policy',
   }),
 });
 
-type FormData = z.infer<typeof formSchema>;
+type FormValues = z.infer<typeof formSchema>;
 
 export default function ContactForm() {
+  const [isSent, setIsSent] = useState(false);
+
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitSuccessful, isSubmitting, isDirty },
+    formState: { errors, isSubmitting, isDirty },
     reset,
-  } = useForm<FormData>({
+    setError,
+  } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     mode: 'onBlur',
     defaultValues: {
@@ -58,9 +61,39 @@ export default function ContactForm() {
     },
   });
 
-  const submit = useSubmit<FormData>(
-    process.env.NEXT_PUBLIC_CONTACT_FORM_ID as string
-  );
+  const onSubmit = async (values: FormValues) => {
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(values),
+      });
+
+      const result = (await response.json().catch(() => ({}))) as {
+        error?: string;
+      };
+
+      if (!response.ok) {
+        setError('root.server', {
+          type: 'server',
+          message:
+            result.error || 'Unable to send your message. Please try again.',
+        });
+        return;
+      }
+
+      setIsSent(true);
+      reset();
+    } catch {
+      setError('root.server', {
+        type: 'server',
+        message: 'Something went wrong. Please try again.',
+      });
+    }
+  };
+
   return (
     <Card>
       <CardHeader className="text-center">
@@ -74,8 +107,9 @@ export default function ContactForm() {
           vision to life through the right people and technology.
         </p>
       </CardHeader>
+
       <CardContent>
-        {isSubmitSuccessful ? (
+        {isSent ? (
           <div className="py-8 text-center">
             <div className="flex justify-center mb-4">
               <Icon
@@ -83,15 +117,18 @@ export default function ContactForm() {
                 className="w-16 h-16 text-green-500 dark:text-green-400"
               />
             </div>
+
             <h3 className="text-2xl md:text-3xl font-bold mb-2">
               Message Delivered!
             </h3>
+
             <p className="text-base leading-relaxed mb-6">
-              We received your message. Expect to hear thoughtful feedback and
-              next steps soon.
+              We received your message. Expect to hear from our team soon.
             </p>
+
             <Button
-              onClick={() => reset()}
+              type="button"
+              onClick={() => setIsSent(false)}
               variant="outline"
               className="mx-auto"
             >
@@ -101,7 +138,7 @@ export default function ContactForm() {
         ) : (
           <form
             id="contact-us"
-            onSubmit={handleSubmit(submit)}
+            onSubmit={handleSubmit(onSubmit)}
             className="space-y-6 text-left"
             noValidate
           >
@@ -112,7 +149,7 @@ export default function ContactForm() {
                 error={errors.name}
                 required
               >
-                <input type="text" {...register('name')} />
+                <input type="text" autoComplete="name" {...register('name')} />
               </FormField>
 
               <FormField
@@ -121,7 +158,11 @@ export default function ContactForm() {
                 error={errors.email}
                 required
               >
-                <input type="email" {...register('email')} />
+                <input
+                  type="email"
+                  autoComplete="email"
+                  {...register('email')}
+                />
               </FormField>
             </div>
 
@@ -132,7 +173,11 @@ export default function ContactForm() {
                 description="Optional—but it helps us tailor our approach."
                 error={errors.company}
               >
-                <input type="text" {...register('company')} />
+                <input
+                  type="text"
+                  autoComplete="organization"
+                  {...register('company')}
+                />
               </FormField>
 
               <FormField
@@ -143,11 +188,7 @@ export default function ContactForm() {
                 required
               >
                 <select defaultValue="" {...register('subject')}>
-                  <option
-                    value=""
-                    disabled
-                    className="text-slate-500 dark:text-slate-400"
-                  >
+                  <option value="" disabled>
                     Please select a subject
                   </option>
                   <option value="IT Staffing & Talent Solutions">
@@ -183,11 +224,7 @@ export default function ContactForm() {
               error={errors.message}
               required
             >
-              <textarea
-                id="message"
-                rows={5}
-                {...register('message')}
-              ></textarea>
+              <textarea rows={5} maxLength={5000} {...register('message')} />
             </FormField>
 
             <div className="text-sm text-slate-600 dark:text-frost/80">
@@ -202,6 +239,7 @@ export default function ContactForm() {
                       errors.privacy && 'border-red-500 dark:border-red-500'
                     )}
                   />
+
                   <div>
                     <span className="flex-1">
                       I agree to the{' '}
@@ -211,10 +249,10 @@ export default function ContactForm() {
                         rel="noopener noreferrer"
                         variant="inlineLink"
                         className="text-sm"
-                        aria-label="privacy policy. Click here to read it in a new tab."
+                        aria-label="Read our privacy policy in a new tab"
                       >
                         privacy policy
-                      </Link>
+                      </Link>{' '}
                       and{' '}
                       <Link
                         href="/terms"
@@ -222,7 +260,7 @@ export default function ContactForm() {
                         rel="noopener noreferrer"
                         variant="inlineLink"
                         className="text-sm"
-                        aria-label="terms of service. Click here to read it in a new tab."
+                        aria-label="Read our terms of service in a new tab"
                       >
                         terms of service
                       </Link>
@@ -230,6 +268,7 @@ export default function ContactForm() {
                     </span>
                   </div>
                 </div>
+
                 <ValidationError error={errors.privacy} />
               </label>
             </div>
@@ -265,14 +304,18 @@ export default function ContactForm() {
               {isSubmitting && (
                 <p className="mt-2 text-indigo dark:text-sky flex items-center">
                   <Icon name="Rocket" className="inline mr-2 animate-pulse" />
-                  Igniting your message...
+                  Sending your message...
                 </p>
               )}
-              {errors.root ? (
-                <ValidationError
-                  error={{ ref: undefined, ...errors.root } as FieldError}
-                />
-              ) : null}
+
+              {errors.root?.server?.message && (
+                <p
+                  className="mt-3 text-sm text-red-600 dark:text-red-400"
+                  role="alert"
+                >
+                  {errors.root.server.message}
+                </p>
+              )}
             </div>
           </form>
         )}

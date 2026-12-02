@@ -2,8 +2,7 @@
 
 import { Icon } from '@/components/ui/icon';
 import { opportunities } from '@/data/careers';
-import { SendIcon } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type FocusEvent } from 'react';
 
 interface ApplicationResponse {
   success?: boolean;
@@ -21,10 +20,98 @@ interface ApplicationFormProps {
   opportunities: Opportunity[];
 }
 
+type FieldName =
+  | 'fullName'
+  | 'email'
+  | 'phone'
+  | 'location'
+  | 'position'
+  | 'linkedin'
+  | 'resume';
+
+type FieldErrors = Partial<Record<FieldName, string>>;
+
+const MAX_RESUME_SIZE = 5 * 1024 * 1024;
+const ALLOWED_RESUME_EXTENSIONS = ['pdf', 'doc', 'docx'];
+
 const inputClass =
-  'mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/10';
+  'mt-2 block w-full rounded-lg border bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:ring-4';
 
 const labelClass = 'block text-sm font-semibold text-slate-800';
+
+const errorClass = 'mt-1.5 text-xs font-medium text-red-600';
+
+function validateField(
+  name: FieldName,
+  value: string,
+  file?: File | null
+): string {
+  const trimmed = value.trim();
+
+  switch (name) {
+    case 'fullName':
+      if (!trimmed) return 'Please enter your full name.';
+      if (trimmed.length < 2)
+        return 'Your name must contain at least 2 characters.';
+      if (trimmed.length > 150)
+        return 'Your name cannot exceed 150 characters.';
+      return '';
+
+    case 'email':
+      if (!trimmed) return 'Please enter your email address.';
+      if (trimmed.length > 254) return 'Your email address is too long.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed))
+        return 'Please enter a valid email address.';
+      return '';
+
+    case 'phone': {
+      if (!trimmed) return 'Please enter your phone number.';
+      const digits = trimmed.replace(/\D/g, '');
+      if (
+        !/^[+()\d\s.-]+$/.test(trimmed) ||
+        digits.length < 7 ||
+        digits.length > 15
+      )
+        return 'Please enter a valid phone number, including your country code.';
+      return '';
+    }
+
+    case 'location':
+      if (!trimmed) return 'Please enter your city and country.';
+      if (trimmed.length > 150)
+        return 'Your location cannot exceed 150 characters.';
+      return '';
+
+    case 'position':
+      if (!trimmed) return 'Please select a position.';
+      if (trimmed.length > 150) return 'The selected position is too long.';
+      return '';
+
+    case 'linkedin':
+      if (!trimmed) return '';
+      if (
+        trimmed.length > 500 ||
+        !/^https:\/\/(www\.)?linkedin\.com\/(in|pub)\/[^/]+\/?$/i.test(trimmed)
+      ) {
+        return 'Please enter a valid LinkedIn profile URL.';
+      }
+      return '';
+
+    case 'resume':
+      if (!file || file.size === 0) return '';
+      if (file.size > MAX_RESUME_SIZE)
+        return 'Your resume must be 5 MB or smaller.';
+
+      const extension = file.name.split('.').pop()?.toLowerCase() || '';
+      if (!ALLOWED_RESUME_EXTENSIONS.includes(extension))
+        return 'Please upload your resume as a PDF, DOC, or DOCX file.';
+
+      return '';
+
+    default:
+      return '';
+  }
+}
 
 export default function ApplicationForm({
   selectedPosition,
@@ -33,6 +120,60 @@ export default function ApplicationForm({
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState('');
   const [success, setSuccess] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
+
+  function updateFieldError(
+    name: FieldName,
+    value: string,
+    file?: File | null
+  ) {
+    const error = validateField(name, value, file);
+
+    setErrors((current) => ({
+      ...current,
+      [name]: error || undefined,
+    }));
+
+    return error;
+  }
+
+  function handleBlur(event: FocusEvent<HTMLFormElement>) {
+    const target = event.target;
+
+    if (
+      !(
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLSelectElement
+      )
+    ) {
+      return;
+    }
+
+    if (!target.name) return;
+
+    const name = target.name as FieldName;
+
+    if (name === 'resume') {
+      const file = (target as HTMLInputElement).files?.[0] ?? null;
+      updateFieldError(name, '', file);
+      return;
+    }
+
+    if (
+      [
+        'fullName',
+        'email',
+        'phone',
+        'location',
+        'position',
+        'linkedin',
+      ].includes(name)
+    ) {
+      const value = name === 'position' ? selectedPosition : target.value;
+
+      updateFieldError(name, value);
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -43,15 +184,46 @@ export default function ApplicationForm({
     const formData = new FormData(form);
     const resume = formData.get('resume');
 
-    if (resume instanceof File && resume.size > 5 * 1024 * 1024) {
-      setSuccess(false);
-      setMessage('Your resume must be 5 MB or smaller.');
+    const values = {
+      fullName: String(formData.get('fullName') || ''),
+      email: String(formData.get('email') || ''),
+      phone: String(formData.get('phone') || ''),
+      location: String(formData.get('location') || ''),
+      position: selectedPosition,
+      linkedin: String(formData.get('linkedin') || ''),
+    };
+
+    const nextErrors: FieldErrors = {
+      fullName: validateField('fullName', values.fullName),
+      email: validateField('email', values.email),
+      phone: validateField('phone', values.phone),
+      location: validateField('location', values.location),
+      position: validateField('position', values.position),
+      linkedin: validateField('linkedin', values.linkedin),
+      resume: validateField(
+        'resume',
+        '',
+        resume instanceof File ? resume : null
+      ),
+    };
+
+    setErrors(nextErrors);
+
+    const firstInvalidField = (Object.keys(nextErrors) as FieldName[]).find(
+      (field) => Boolean(nextErrors[field])
+    );
+
+    if (firstInvalidField) {
+      form.querySelector<HTMLElement>(`[name="${firstInvalidField}"]`)?.focus();
       return;
     }
 
     setSubmitting(true);
     setMessage('');
     setSuccess(false);
+
+    // Ensure the selected position is included in the request.
+    formData.set('position', values.position);
 
     try {
       const response = await fetch('/api/applications', {
@@ -67,9 +239,8 @@ export default function ApplicationForm({
         result = JSON.parse(responseText) as ApplicationResponse;
       } catch {
         console.error('Server returned non-JSON:', responseText);
-
         throw new Error(
-          'The application service is unavailable. Please try again later.'
+          'The application service is temporarily unavailable. Please try again later.'
         );
       }
 
@@ -86,6 +257,7 @@ export default function ApplicationForm({
 
       form.reset();
       onPositionChange('');
+      setErrors({});
     } catch (error) {
       setSuccess(false);
       setMessage(
@@ -98,9 +270,16 @@ export default function ApplicationForm({
     }
   }
 
+  function fieldClass(name: FieldName) {
+    return `${inputClass} ${
+      errors[name]
+        ? 'border-red-400 focus:border-red-500 focus:ring-red-500/10'
+        : 'border-slate-300 focus:border-indigo-600 focus:ring-indigo-600/10'
+    }`;
+  }
+
   return (
     <section id="application" className="flex scroll-mt-24 flex-col gap-8">
-      {/* 1. "Let's get to know you" block */}
       <div className="rounded-2xl bg-slate-950 px-7 py-9 text-white shadow-sm sm:px-9 sm:py-11">
         <span className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-300">
           Take the next step
@@ -135,8 +314,7 @@ export default function ApplicationForm({
           </ul>
         </div>
 
-        {/* 2. Application form block */}
-        <div className="rounded-2xl border border-slate-200 bg-white px-6 py-8 shadow-sm sm:px-9 sm:py-11">
+        <div className="mt-8 rounded-2xl border border-slate-200 bg-white px-6 py-8 shadow-sm sm:px-9 sm:py-11">
           <div className="mb-8">
             <h3 className="text-xl font-bold text-slate-900">
               Application Form
@@ -146,7 +324,27 @@ export default function ApplicationForm({
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-7">
+          <form
+            onSubmit={handleSubmit}
+            onBlur={handleBlur}
+            noValidate
+            className="space-y-7"
+          >
+            {/* Honeypot field for basic spam protection */}
+            <div
+              aria-hidden="true"
+              className="absolute -left-[9999px] h-px w-px overflow-hidden"
+            >
+              <label htmlFor="website">Website</label>
+              <input
+                id="website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
+
             <div>
               <h4 className="mb-5 border-b border-slate-100 pb-3 text-sm font-bold uppercase tracking-wider text-slate-500">
                 Contact Information
@@ -158,15 +356,23 @@ export default function ApplicationForm({
                     Full Name *
                   </label>
                   <input
-                    className={inputClass}
+                    className={fieldClass('fullName')}
                     id="fullName"
                     name="fullName"
                     type="text"
                     placeholder="Your full name"
                     autoComplete="name"
                     maxLength={150}
-                    required
+                    aria-invalid={Boolean(errors.fullName)}
+                    aria-describedby={
+                      errors.fullName ? 'fullName-error' : undefined
+                    }
                   />
+                  {errors.fullName && (
+                    <p id="fullName-error" className={errorClass}>
+                      {errors.fullName}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -174,15 +380,21 @@ export default function ApplicationForm({
                     Email Address *
                   </label>
                   <input
-                    className={inputClass}
+                    className={fieldClass('email')}
                     id="email"
                     name="email"
                     type="email"
                     placeholder="you@example.com"
                     autoComplete="email"
                     maxLength={254}
-                    required
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'email-error' : undefined}
                   />
+                  {errors.email && (
+                    <p id="email-error" className={errorClass}>
+                      {errors.email}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -190,15 +402,21 @@ export default function ApplicationForm({
                     Phone Number *
                   </label>
                   <input
-                    className={inputClass}
+                    className={fieldClass('phone')}
                     id="phone"
                     name="phone"
                     type="tel"
-                    placeholder="Your phone number"
+                    placeholder="+1 555 123 4567"
                     autoComplete="tel"
                     maxLength={50}
-                    required
+                    aria-invalid={Boolean(errors.phone)}
+                    aria-describedby={errors.phone ? 'phone-error' : undefined}
                   />
+                  {errors.phone && (
+                    <p id="phone-error" className={errorClass}>
+                      {errors.phone}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -206,15 +424,23 @@ export default function ApplicationForm({
                     Location *
                   </label>
                   <input
-                    className={inputClass}
+                    className={fieldClass('location')}
                     id="location"
                     name="location"
                     type="text"
                     placeholder="City, Country"
                     autoComplete="address-level2"
                     maxLength={150}
-                    required
+                    aria-invalid={Boolean(errors.location)}
+                    aria-describedby={
+                      errors.location ? 'location-error' : undefined
+                    }
                   />
+                  {errors.location && (
+                    <p id="location-error" className={errorClass}>
+                      {errors.location}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
@@ -230,16 +456,22 @@ export default function ApplicationForm({
                     Position Applied For *
                   </label>
                   <select
-                    className={inputClass}
+                    className={fieldClass('position')}
                     id="position"
                     name="position"
                     value={selectedPosition}
-                    onChange={(event) => onPositionChange(event.target.value)}
-                    required
+                    onChange={(event) => {
+                      onPositionChange(event.target.value);
+                      if (errors.position) {
+                        updateFieldError('position', event.target.value);
+                      }
+                    }}
+                    aria-invalid={Boolean(errors.position)}
+                    aria-describedby={
+                      errors.position ? 'position-error' : undefined
+                    }
                   >
-                    <option value="" disabled>
-                      Select a position
-                    </option>
+                    <option value="">Select a position</option>
 
                     {opportunities.map((job) => (
                       <option key={job.id} value={job.title}>
@@ -251,6 +483,11 @@ export default function ApplicationForm({
                       General Application
                     </option>
                   </select>
+                  {errors.position && (
+                    <p id="position-error" className={errorClass}>
+                      {errors.position}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -261,12 +498,22 @@ export default function ApplicationForm({
                     </span>
                   </label>
                   <input
-                    className={inputClass}
+                    className={fieldClass('linkedin')}
                     id="linkedin"
                     name="linkedin"
                     type="url"
                     placeholder="https://www.linkedin.com/in/your-profile"
+                    maxLength={500}
+                    aria-invalid={Boolean(errors.linkedin)}
+                    aria-describedby={
+                      errors.linkedin ? 'linkedin-error' : undefined
+                    }
                   />
+                  {errors.linkedin && (
+                    <p id="linkedin-error" className={errorClass}>
+                      {errors.linkedin}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -277,17 +524,32 @@ export default function ApplicationForm({
                     </span>
                   </label>
 
-                  <div className="mt-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5 transition hover:border-indigo-400">
+                  <div
+                    className={`mt-2 rounded-xl border border-dashed p-5 transition ${
+                      errors.resume
+                        ? 'border-red-400 bg-red-50'
+                        : 'border-slate-300 bg-slate-50 hover:border-indigo-400'
+                    }`}
+                  >
                     <input
                       id="resume"
                       name="resume"
                       type="file"
                       accept=".pdf,.doc,.docx"
                       className="block w-full text-sm text-slate-600 file:mr-4 file:rounded-md file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100"
+                      aria-invalid={Boolean(errors.resume)}
+                      aria-describedby={
+                        errors.resume ? 'resume-error' : 'resume-help'
+                      }
                     />
-                    <p className="mt-3 text-xs text-slate-500">
+                    <p id="resume-help" className="mt-3 text-xs text-slate-500">
                       Accepted formats: PDF, DOC, DOCX. Maximum size: 5 MB.
                     </p>
+                    {errors.resume && (
+                      <p id="resume-error" className={errorClass}>
+                        {errors.resume}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
@@ -295,12 +557,12 @@ export default function ApplicationForm({
 
             {message && (
               <div
-                role="status"
+                role={success ? 'status' : 'alert'}
                 aria-live="polite"
-                className={`rounded-lg px-4 py-3 text-sm leading-6 ${
+                className={`rounded-lg border px-4 py-3 text-sm leading-6 ${
                   success
-                    ? 'bg-emerald-50 text-emerald-800'
-                    : 'bg-red-50 text-red-700'
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                    : 'border-red-200 bg-red-50 text-red-700'
                 }`}
               >
                 {message}

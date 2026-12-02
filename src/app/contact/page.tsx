@@ -3,13 +3,11 @@ import ContactForm from './components/ContactForm';
 import { Icon } from '@ui/icon';
 import PageWrapper from '@/components/PageWrapper';
 
-export const revalidate = 3600; // Revalidate every hour
-
 // Metadata for the contact page
 export const metadata = {
   title: 'Contact Us | openheptagon',
   description:
-    'Get in touch with us for expert React, Next.js, and TypeScript development services.',
+    'Contact Open Heptagon for IT staffing, technology consulting, and custom software development services.',
   alternates: {
     canonical: '/contact',
   },
@@ -22,7 +20,7 @@ export const metadata = {
   openGraph: {
     title: 'Contact Us | openheptagon',
     description:
-      'Get in touch with us for expert React, Next.js, and TypeScript development services.',
+      'Contact Open Heptagon for IT staffing, technology consulting, and custom software development services.',
     url: 'https://openheptagon.com/contact',
     images: [
       {
