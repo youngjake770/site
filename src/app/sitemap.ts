@@ -1,8 +1,8 @@
 import { MetadataRoute } from 'next';
-import { caseStudies } from '@/data';
 import { domains } from '@/config/domains';
 import path from 'path';
 import fs from 'fs';
+import { validatedCaseStudies } from '@/data/case_studies';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Use environment variable for base URL to handle different environments
@@ -24,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     }));
 
-    const portfolioItems = caseStudies.map((study) => ({
+    const portfolioItems = validatedCaseStudies.map((study) => ({
       url: `${baseUrl}/portfolio/${study.id}`,
       lastModified: new Date().toISOString(),
       changeFrequency: 'monthly' as const,
