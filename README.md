@@ -92,7 +92,7 @@ The project uses GitHub Actions for CI/CD:
 
 ## 📝 License
 
-Copyright © 2024 openheptagon Consulting. All rights reserved.
+Copyright © 2026 Open Heptagon, Inc. All rights reserved.
 
 ## 👥 Contributing
 
@@ -104,7 +104,7 @@ Copyright © 2024 openheptagon Consulting. All rights reserved.
 
 ## 📞 Support
 
-For support or questions, please email [hey@sanfor.dev](mailto:hey@sanfor.dev)
+For support or questions, please email [support@openheptagon.com](mailto:support@openheptagon.com)
 
 ## 🙏 Acknowledgments
 

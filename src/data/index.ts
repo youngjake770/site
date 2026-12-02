@@ -40,7 +40,7 @@ export const hero_component = {
   },
 
   about: {
-    imagesrc: '/images/about%20us-2.png',
+    imagesrc: '/images/about-us-2.png',
     label: 'About us',
     heading: 'Connecting Possibilities',
     description:
