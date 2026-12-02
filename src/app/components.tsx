@@ -66,7 +66,7 @@ export const HeroSection = () => (
 
           <Suspense fallback={<Shimmer height="full" />}>
             <Image
-              src="/images/Shot%202%20keyframe.png"
+              src="/images/home_background.png"
               alt="Xavier's Introduction Speech"
               fill
               priority
