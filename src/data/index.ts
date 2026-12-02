@@ -36,43 +36,47 @@ export const hero_component = {
     label: 'Insights & Perspectives',
     heading: 'Explore Our Blog',
     description:
-      'Discover ideas, practical perspectives, and emerging trends shaping how people and businesses connect, innovate, and grow.',
+      'Discover practical insights, fresh ideas, and perspectives on technology, talent, and business growth. Explore emerging trends, industry developments, and thoughtful discussions that help businesses and professionals navigate an evolving digital landscape.',
   },
 
   about: {
     imagesrc: '/images/about-us-2.png',
-    label: 'About us',
+    label: 'About Us',
     heading: 'Connecting Possibilities',
     description:
-      'Open Heptagon connects businesses with skilled professionals and delivers technology solutions that help organizations move forward.',
+      'Open Heptagon brings people, technology, and business opportunities together. We help organizations find the right talent, develop effective technology solutions, and turn business needs into meaningful progress through collaboration and expertise.',
   },
+
   services: {
     imagesrc: '/images/service.png',
     label: 'Our Services',
     heading: 'Empowering Your Business with Technology',
     description:
-      'We provide IT staffing, software development, and technology solutions to help businesses thrive in a digital world.',
+      'From IT staffing and talent acquisition to custom software development and technology consulting, we provide practical solutions tailored to your business needs. Our goal is to help organizations build capable teams, improve operations, and support sustainable growth.',
   },
+
   careers: {
     imagesrc: '/careers/careers-hero.png',
     label: 'Careers',
     heading: 'Join Our Team',
     description:
-      'Explore professional opportunities in technology, business development, and operations with Open Heptagon.',
+      'Discover opportunities to grow your career while working with people and organizations across different industries and locations. Whether your expertise is in technology, business development, or operations, explore opportunities to contribute your skills and build meaningful professional connections.',
   },
+
   portfolio: {
     imagesrc: '/case-studies/portfolio.webp',
     label: 'Portfolio',
     heading: 'Our Work',
     description:
-      'Discover our portfolio of successful projects and collaborations that showcase our expertise in IT staffing, software development, and technology solutions.',
+      'Explore selected projects, software solutions, and professional collaborations that reflect our capabilities and approach. From technology development to talent solutions, discover how we work with businesses to address practical challenges and create lasting value.',
   },
+
   'blog-library': {
     imagesrc: '/blog/blog_library.png',
     label: 'Blog Library',
     heading: 'Insights & Perspectives',
     description:
-      'Explore our blog library for practical perspectives, emerging trends, and ideas shaping how people and businesses connect, innovate, and grow.',
+      'Browse our collection of articles, industry insights, and practical resources covering technology, software development, talent, and business innovation. Find useful perspectives and ideas designed to inform decisions, encourage new thinking, and support continuous learning.',
   },
 };
 
@@ -129,7 +133,7 @@ export const policyItems: PolicyItem[] = [
     title: 'Information We Collect',
     icon: 'Eye',
     content: `We collect information you provide directly to us when you fill out contact forms, subscribe to newsletters, or communicate with us. This information may include:
-      
+
             • Name, email address, and phone number
             • Company name and job title
             • Project requirements and business needs
@@ -141,7 +145,7 @@ export const policyItems: PolicyItem[] = [
     title: 'How We Use Your Information',
     icon: 'FileText',
     content: `We use the information we collect to:
-      
+
             • Provide and improve our services
             • Process and complete transactions
             • Send technical notices and support messages
@@ -154,11 +158,11 @@ export const policyItems: PolicyItem[] = [
     title: 'Information Sharing',
     icon: 'Users',
     content: `We may share your information with:
-      
+
             • Service providers who support our operations
             • Professional advisors like lawyers, accountants, and insurers
             • Regulatory authorities, government agencies, and law enforcement
-                  
+
             We do not sell your personal information.`,
   },
   {
@@ -166,7 +170,7 @@ export const policyItems: PolicyItem[] = [
     title: 'Data Security',
     icon: 'Lock',
     content: `We take reasonable measures to protect your information from unauthorized access or mishandling. Our measures include:
-      
+
             • Data encryption in transit using SSL
             • Regular security assessments
             • Strict access controls and authentication
@@ -177,7 +181,7 @@ export const policyItems: PolicyItem[] = [
     title: 'Cookies & Tracking',
     icon: 'Cookie',
     content: `We use cookies and similar technologies to track activity on our website and retain certain data. Cookies are small pieces of data that may include an anonymous unique identifier.
-      
+
               You can instruct your browser to refuse cookies, though some parts of our website might not function properly.`,
   },
   {
@@ -185,11 +189,11 @@ export const policyItems: PolicyItem[] = [
     title: 'Your Rights',
     icon: 'Shield',
     content: `Depending on your location, you may have rights regarding your personal information, including:
-      
+
               • Access, correction, or deletion
               • Restricting processing or objecting to certain uses
               • Data portability
-      
+
 Contact us to exercise any rights you have.`,
   },
   {
@@ -197,7 +201,7 @@ Contact us to exercise any rights you have.`,
     title: 'Updates to this Policy',
     icon: 'Bell',
     content: `We may update this Privacy Policy from time to time. Any changes will be posted on this page along with a revised "Last Updated" date.
-      
+
               We will also provide notice via email and/or a prominent notice on our website before changes take effect.`,
   },
   {
@@ -553,4 +557,47 @@ export const staticRoutes: Array<Partial<SiteMapRoute>> = [
   { path: '/contact', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/blog/all', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/privacy-policy', priority: 0.5, changeFrequency: 'yearly' },
+];
+
+export const partners = [
+  // Larger companies (replace with the ones you actually work with)
+  { name: 'Microsoft', logo: '/partners/microsoft.webp' },
+  { name: 'Google Cloud', logo: '/partners/google-cloud.webp' },
+  { name: 'Amazon Web Services', logo: '/partners/aws.webp' },
+  { name: 'Salesforce', logo: '/partners/salesforce.webp' },
+  { name: 'Oracle', logo: '/partners/oracle.webp' },
+  { name: 'IBM', logo: '/partners/ibm.webp' },
+  { name: 'Cisco', logo: '/partners/cisco.webp' },
+  { name: 'SAP', logo: '/partners/sap.webp' },
+  { name: 'Adobe', logo: '/partners/adobe.webp' },
+  { name: 'Atlassian', logo: '/partners/atlassian.webp' },
+
+  // Clients & community partners
+  {
+    name: 'Fourth Party',
+    logo: '/partners/fourth-party.webp',
+    href: '/portfolio/fourth-party',
+  },
+  {
+    name: 'Room in the Inn Memphis',
+    logo: '/partners/room-in-the-inn.webp',
+    href: '/portfolio/room-in-the-inn-memphis',
+  },
+  { name: 'Everwell Medical Technologies', logo: '/partners/everwell.webp' },
+  { name: 'GiveCamp Memphis', logo: '/partners/givecamp-memphis.webp' },
+];
+
+export const images = [
+  {
+    src: '/images/home_background.png',
+    alt: "Xavier's Introduction Speech",
+  },
+  {
+    src: '/images/the-story-behind-open-heptagon-1.webp',
+    alt: 'Open Heptagon Office',
+  },
+  {
+    src: '/images/company-office-building.png',
+    alt: 'Open Heptagon Team',
+  },
 ];

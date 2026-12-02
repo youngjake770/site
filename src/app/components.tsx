@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
-import { benefits, features } from '@/data';
+import { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
+import { benefits, features, images, partners } from '@/data';
 import { Icon } from '@ui/icon';
 import { Link } from '@ui/link';
-import { defaultImageSizes, generateBlurPlaceholder } from '@/lib/image';
+import { generateBlurPlaceholder } from '@/lib/image';
 import {
   Card,
   CardContent,
@@ -17,26 +18,56 @@ import {
 } from '@/components/ui/card';
 import { Pill } from '@/components/Pill';
 import Image from 'next/image';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Pagination, Autoplay } from 'swiper/modules';
+
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 
 export const HeroSection = () => {
-  const [isImageHovered, setIsImageHovered] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const activeImage =
+    lightboxIndex !== null ? images[lightboxIndex] : undefined;
+
+  const closeLightbox = useCallback(() => setLightboxIndex(null), []);
+  const showPrev = useCallback(
+    () =>
+      setLightboxIndex((i) =>
+        i === null ? i : (i - 1 + images.length) % images.length
+      ),
+    []
+  );
+  const showNext = useCallback(
+    () => setLightboxIndex((i) => (i === null ? i : (i + 1) % images.length)),
+    []
+  );
+
+  // Keyboard controls + lock page scroll while the modal is open
+  useEffect(() => {
+    if (lightboxIndex === null) return undefined;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showPrev();
+      if (e.key === 'ArrowRight') showNext();
+    };
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [lightboxIndex, closeLightbox, showPrev, showNext]);
 
   return (
-    <section
-      data-testid="hero-section"
-      onMouseLeave={() => setIsImageHovered(false)}
-    >
-      <div
-        className={`grid grid-cols-1 gap-8 lg:gap-12 items-center transition-all duration-500 ease-in-out ${
-          isImageHovered ? 'lg:grid-cols-1' : 'lg:grid-cols-2'
-        }`}
-      >
+    <section data-testid="hero-section">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         {/* TEXT */}
-        <div
-          className={`transition-all duration-500 ease-in-out ${
-            isImageHovered ? 'hidden' : 'lg:col-start-1 lg:row-start-1'
-          }`}
-        >
+        <div>
           <h1 className="text-display font-display text-foreground max-w-lg mb-6">
             Open Possibilities.
           </h1>
@@ -46,14 +77,8 @@ export const HeroSection = () => {
             move forward through technology consulting, software development,
             and talent solutions.
           </p>
-          {/* BUTTONS */}
-          <div
-            className={`flex flex-col sm:flex-row gap-4 ${
-              isImageHovered
-                ? 'lg:col-span-1 lg:row-start-2'
-                : 'lg:col-start-1 lg:row-start-2'
-            }`}
-          >
+
+          <div className="flex flex-col sm:flex-row gap-4">
             <Link
               href="/contact"
               variant="cta"
@@ -63,7 +88,6 @@ export const HeroSection = () => {
               Get Started
               <Icon name="ArrowRight" className="w-4 h-4 ml-2" />
             </Link>
-
             <Link
               href="/portfolio"
               variant="outline"
@@ -75,38 +99,118 @@ export const HeroSection = () => {
           </div>
         </div>
 
-        {/* IMAGE */}
-        <div
-          onMouseEnter={() => setIsImageHovered(true)}
-          className={`w-full min-w-0 cursor-pointer ${
-            isImageHovered
-              ? 'lg:col-span-1 lg:row-start-1'
-              : 'lg:col-start-2 lg:row-start-1'
-          }`}
-        >
-          <div
-            className={`group relative w-full overflow-hidden rounded-2xl shadow-xl transition-all duration-500 ease-in-out ${
-              isImageHovered ? 'aspect-video' : 'h-64 sm:h-80 lg:h-96'
-            }`}
+        {/* IMAGE CAROUSEL */}
+        <div className="w-full overflow-hidden rounded-xl">
+          <Swiper
+            modules={[Pagination, Autoplay]}
+            slidesPerView={1}
+            loop
+            speed={700}
+            autoplay={{
+              delay: 3500,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true, // stops sliding while hovered
+            }}
+            pagination={{ clickable: true }}
+            className="aspect-video w-full"
           >
-            <Image
-              src="/images/home_background.png"
-              alt="Xavier's Introduction Speech"
-              fill
-              priority
-              sizes="100vw"
-              className={`object-cover transition-all duration-500 ease-in-out ${
-                isImageHovered
-                  ? 'scale-100 blur-0 opacity-100'
-                  : 'scale-110 blur-md opacity-50'
-              }`}
-            />
-          </div>
+            {images.map((img, index) => (
+              <SwiperSlide key={img.src}>
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(index)}
+                  aria-label={`Open ${img.alt}`}
+                  className="group relative block h-full w-full cursor-pointer overflow-hidden"
+                >
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    priority={index === 0}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+
+                  {/* Hover overlay: blurs the image underneath + "Explore" */}
+                  <div
+                    className="absolute inset-0 flex items-center justify-center
+                               bg-black/30 backdrop-blur-md opacity-0
+                               transition-opacity duration-300
+                               group-hover:opacity-100 group-focus-visible:opacity-100"
+                  >
+                    <span className="rounded-full border border-white/70 px-6 py-2 text-lg font-medium tracking-wide text-white">
+                      Explore
+                    </span>
+                  </div>
+                </button>
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
       </div>
+
+      {/* LIGHTBOX */}
+      {activeImage &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 backdrop-blur-sm animate-in fade-in duration-200"
+            onClick={closeLightbox}
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeImage.alt}
+          >
+            <button
+              onClick={closeLightbox}
+              aria-label="Close"
+              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-xl text-white transition hover:bg-white/20"
+            >
+              ✕
+            </button>
+
+            {images.length > 1 && (
+              <>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    showPrev();
+                  }}
+                  aria-label="Previous image"
+                  className="absolute left-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-2xl text-white transition hover:bg-white/20"
+                >
+                  ‹
+                </button>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    showNext();
+                  }}
+                  aria-label="Next image"
+                  className="absolute right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-2xl text-white transition hover:bg-white/20"
+                >
+                  ›
+                </button>
+              </>
+            )}
+
+            <div
+              className="relative h-[85vh] w-[90vw] max-w-6xl animate-in zoom-in-95 duration-200"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Image
+                src={activeImage.src}
+                alt={activeImage.alt}
+                fill
+                sizes="100vw"
+                className="object-contain"
+              />
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 };
+
 export const FeaturesSection = () => (
   <section data-testid="features-section">
     <div className="w-full">
@@ -524,3 +628,73 @@ export const BlogHighlightSection = () => (
     </div>
   </section>
 );
+
+export const PartnersSection = () => {
+  // Swiper's loop needs more slides than are visible, so repeat the list
+  const loopedPartners = [...partners, ...partners, ...partners];
+
+  return (
+    <section data-testid="partners-section">
+      <div className="w-full">
+        <div className="text-center mb-10">
+          <h2 className="text-2xl font-title text-foreground mb-4">
+            Our Partners & Clients
+          </h2>
+          <p className="text-lg max-w-3xl mx-auto">
+            We're proud to work alongside organizations that share our
+            commitment to meaningful impact.
+          </p>
+        </div>
+
+        <Swiper
+          modules={[Autoplay]}
+          loop
+          slidesPerView={2}
+          spaceBetween={12}
+          speed={10000}
+          allowTouchMove={false}
+          autoplay={{
+            delay: 0,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
+          breakpoints={{
+            640: { slidesPerView: 3, spaceBetween: 32 },
+            1024: { slidesPerView: 5, spaceBetween: 40 },
+          }}
+          className="w-full [&_.swiper-wrapper]:!ease-linear"
+        >
+          {loopedPartners.map((partner, index) => {
+            const logo = (
+              <div className="relative h-14 w-full">
+                <Image
+                  src={partner.logo}
+                  alt={partner.name}
+                  fill
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                  className="object-contain grayscale opacity-60 transition duration-300 hover:grayscale-0 hover:opacity-100"
+                />
+              </div>
+            );
+
+            return (
+              <SwiperSlide key={`${partner.name}-${index}`}>
+                {partner.href ? (
+                  <Link
+                    href={partner.href}
+                    aria-label={`View ${partner.name} project`}
+                    className="block"
+                  >
+                    {logo}
+                  </Link>
+                ) : (
+                  logo
+                )}
+              </SwiperSlide>
+            );
+          })}
+        </Swiper>
+      </div>
+    </section>
+  );
+};

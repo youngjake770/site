@@ -2,6 +2,7 @@ interface Env {
   RESEND_API_KEY: string;
   APPLICATION_EMAIL_TO: string;
   APPLICATION_EMAIL_FROM: string;
+  TURNSTILE_SECRET_KEY: string;
 }
 
 function json(data: object, status = 200) {
@@ -37,7 +38,8 @@ export async function onRequestPost({
   if (
     !env.RESEND_API_KEY ||
     !env.APPLICATION_EMAIL_TO ||
-    !env.APPLICATION_EMAIL_FROM
+    !env.APPLICATION_EMAIL_FROM ||
+    !env.TURNSTILE_SECRET_KEY
   ) {
     return json({ error: 'Email service is not configured.' }, 500);
   }
@@ -56,6 +58,7 @@ export async function onRequestPost({
   const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
   const message = typeof body.message === 'string' ? body.message.trim() : '';
   const privacy = body.privacy;
+  const token = typeof body.token === 'string' ? body.token : '';
 
   if (!name || !email || !subject || !message || privacy !== true) {
     return json({ error: 'Please complete all required fields.' }, 400);
@@ -80,11 +83,44 @@ export async function onRequestPost({
     );
   }
 
+  if (!token) {
+    return json({ error: 'Please complete the captcha and try again.' }, 400);
+  }
+
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
   const safeCompany = escapeHtml(company || 'Not provided');
   const safeSubject = escapeHtml(subject);
   const safeMessage = escapeHtml(message).replace(/\n/g, '<br>');
+
+  try {
+    const verify = await fetch(
+      'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          secret: env.TURNSTILE_SECRET_KEY,
+          response: token,
+          remoteip: request.headers.get('CF-Connecting-IP') ?? '',
+        }),
+      }
+    );
+
+    const outcome = (await verify.json()) as { success?: boolean };
+
+    if (!outcome.success) {
+      return json(
+        { error: 'Captcha verification failed. Please try again.' },
+        400
+      );
+    }
+  } catch {
+    return json(
+      { error: 'Unable to verify the captcha right now. Please try again.' },
+      503
+    );
+  }
 
   try {
     const response = await fetch('https://api.resend.com/emails', {

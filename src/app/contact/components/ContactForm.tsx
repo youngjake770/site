@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { cn } from '@/lib/utils';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -41,6 +42,8 @@ type FormValues = z.infer<typeof formSchema>;
 
 export default function ContactForm() {
   const [isSent, setIsSent] = useState(false);
+  const [token, setToken] = useState<string | null>(null);
+  const turnstileRef = useRef<TurnstileInstance>(null);
 
   const {
     register,
@@ -62,13 +65,21 @@ export default function ContactForm() {
   });
 
   const onSubmit = async (values: FormValues) => {
+    if (!token) {
+      setError('root.server', {
+        type: 'server',
+        message: 'Please complete the captcha and try again.',
+      });
+      return;
+    }
+
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, token }),
       });
 
       const result = (await response.json().catch(() => ({}))) as {
@@ -91,6 +102,10 @@ export default function ContactForm() {
         type: 'server',
         message: 'Something went wrong. Please try again.',
       });
+    } finally {
+      // Tokens are single-use, so always clear it and request a new one
+      turnstileRef.current?.reset();
+      setToken(null);
     }
   };
 
@@ -272,50 +287,60 @@ export default function ContactForm() {
                 <ValidationError error={errors.privacy} />
               </label>
             </div>
+            <div className="mt-4 right-0 flex flex flex-col-reverse gap-4 md:flex-row md:items-center md:justify-center">
+              <Turnstile
+                ref={turnstileRef}
+                siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+                onSuccess={setToken}
+                onExpire={() => setToken(null)}
+                onError={() => setToken(null)}
+                options={{ theme: 'auto' }}
+              />
 
-            <div>
-              <div tabIndex={-1}>
-                <Button
-                  type="submit"
-                  variant="cta"
-                  disabled={isSubmitting || !isDirty}
-                >
-                  <span className="flex items-center relative z-10 gap-2">
-                    {!isDirty ? (
-                      <>
-                        Complete the form
-                        <Icon name="ArrowRight" />
-                      </>
-                    ) : isSubmitting ? (
-                      <>
-                        Sending...
-                        <Icon name="ArrowRight" className="animate-pulse" />
-                      </>
-                    ) : (
-                      <>
-                        Send Message
-                        <Icon name="Send" />
-                      </>
-                    )}
-                  </span>
-                </Button>
+              <div>
+                <div tabIndex={-1}>
+                  <Button
+                    type="submit"
+                    variant="cta"
+                    disabled={isSubmitting || !isDirty || !token}
+                  >
+                    <span className="flex items-center relative z-10 gap-2">
+                      {!isDirty ? (
+                        <>
+                          Complete the form
+                          <Icon name="Brush" />
+                        </>
+                      ) : isSubmitting ? (
+                        <>
+                          Sending...
+                          <Icon name="ArrowRight" className="animate-pulse" />
+                        </>
+                      ) : (
+                        <>
+                          Send Message
+                          <Icon name="Send" />
+                        </>
+                      )}
+                    </span>
+                  </Button>
+                </div>
+
+                {isSubmitting && (
+                  <p className="mt-2 text-indigo dark:text-sky flex items-center">
+                    <Icon name="Rocket" className="inline mr-2 animate-pulse" />
+                    Sending your message...
+                  </p>
+                )}
+
+                {errors.root?.server?.message && (
+                  <p
+                    className="mt-3 text-sm text-red-600 dark:text-red-400"
+                    role="alert"
+                  >
+                    {errors.root.server.message}
+                  </p>
+                )}
               </div>
-
-              {isSubmitting && (
-                <p className="mt-2 text-indigo dark:text-sky flex items-center">
-                  <Icon name="Rocket" className="inline mr-2 animate-pulse" />
-                  Sending your message...
-                </p>
-              )}
-
-              {errors.root?.server?.message && (
-                <p
-                  className="mt-3 text-sm text-red-600 dark:text-red-400"
-                  role="alert"
-                >
-                  {errors.root.server.message}
-                </p>
-              )}
             </div>
           </form>
         )}

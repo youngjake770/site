@@ -6,6 +6,7 @@ import {
   ShowcaseSection,
   CallToActionSection,
   BlogHighlightSection,
+  PartnersSection,
 } from './components';
 import Loading from './loading';
 import PageWrapper from '@/components/PageWrapper';
@@ -84,6 +85,7 @@ export default function HomePage() {
         <BlogHighlightSection />
         <ShowcaseSection />
         <CallToActionSection />
+        <PartnersSection />
       </Suspense>
     </PageWrapper>
   );

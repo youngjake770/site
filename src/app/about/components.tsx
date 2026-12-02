@@ -227,7 +227,7 @@ export const AboutSection = () => {
 
         {/* Blueberry Story Section */}
         {/* <section className="col-span-1 md:col-span-2 mt-8">
-          <BlueberryStory />
+          <Story />
         </section> */}
       </section>
     </article>

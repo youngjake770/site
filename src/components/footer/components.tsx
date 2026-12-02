@@ -152,7 +152,7 @@ export function CompanyInfo() {
         </h3>
       </div>
 
-      <p className="text-slate-600 dark:text-frost/80 mb-5">
+      <p className="text-slate-600 dark:text-frost/80">
         We connect businesses with qualified professionals and deliver software
         development, technology consulting, and tailored IT solutions to help
         organizations grow and succeed.

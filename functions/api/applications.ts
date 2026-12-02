@@ -1,7 +1,10 @@
+import { verifyTurnstile } from '../_lib/turnstile';
+
 interface Env {
   RESEND_API_KEY: string;
   APPLICATION_EMAIL_TO: string;
   APPLICATION_EMAIL_FROM: string;
+  TURNSTILE_SECRET_KEY: string;
 }
 
 function json(data: object, status = 200) {
@@ -54,6 +57,7 @@ export async function onRequestPost({
     }
 
     const form = await request.formData();
+    const token = String(form.get('token') ?? '');
 
     const fullName = String(form.get('fullName') || '').trim();
     const email = String(form.get('email') || '').trim();
@@ -131,6 +135,20 @@ export async function onRequestPost({
     if (locationParts.length < 2 || locationParts.some((part) => !part)) {
       return json(
         { error: 'Please enter your location in City, Country format.' },
+        400
+      );
+    }
+
+    // Turnstile verification
+    const ok = await verifyTurnstile(
+      token,
+      env.TURNSTILE_SECRET_KEY,
+      request.headers.get('CF-Connecting-IP')
+    );
+
+    if (!ok) {
+      return json(
+        { error: 'Captcha verification failed. Please try again.' },
         400
       );
     }

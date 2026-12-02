@@ -1,8 +1,9 @@
 'use client';
 
+import { useRef, useState, type FormEvent, type FocusEvent } from 'react';
+import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { Icon } from '@/components/ui/icon';
 import { opportunities } from '@/data/careers';
-import { useState, type FormEvent, type FocusEvent } from 'react';
 
 interface ApplicationResponse {
   success?: boolean;
@@ -121,6 +122,8 @@ export default function ApplicationForm({
   const [message, setMessage] = useState('');
   const [success, setSuccess] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [token, setToken] = useState<string | null>(null);
+  const turnstileRef = useRef<TurnstileInstance>(null);
 
   function updateFieldError(
     name: FieldName,
@@ -218,6 +221,20 @@ export default function ApplicationForm({
       return;
     }
 
+    if (!token) {
+      setSuccess(false);
+      setMessage('Please complete the captcha and try again.');
+      return;
+    }
+
+    setSubmitting(true);
+    setMessage('');
+    setSuccess(false);
+
+    // Ensure the selected position and captcha token are included in the request.
+    formData.set('position', values.position);
+    formData.set('token', token);
+
     setSubmitting(true);
     setMessage('');
     setSuccess(false);
@@ -267,6 +284,9 @@ export default function ApplicationForm({
       );
     } finally {
       setSubmitting(false);
+      // Tokens are single-use, so always request a new one
+      turnstileRef.current?.reset();
+      setToken(null);
     }
   }
 
@@ -572,12 +592,21 @@ export default function ApplicationForm({
             <div className="border-t border-slate-100 pt-6">
               <button
                 type="submit"
-                disabled={submitting}
+                disabled={submitting || !token}
                 className="inline-flex w-full items-center justify-center rounded-lg bg-indigo-700 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-indigo-800 focus:outline-none focus:ring-4 focus:ring-indigo-600/20 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-52"
               >
                 {submitting ? 'Submitting...' : 'Submit Application'}
                 {!submitting && <Icon name="Send" className="ml-2" size={20} />}
               </button>
+
+              <Turnstile
+                ref={turnstileRef}
+                siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+                onSuccess={setToken}
+                onExpire={() => setToken(null)}
+                onError={() => setToken(null)}
+                options={{ theme: 'light' }}
+              />
 
               <p className="mt-4 text-xs leading-5 text-slate-500">
                 Your information will be used to review your application and
