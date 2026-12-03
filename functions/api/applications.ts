@@ -51,9 +51,12 @@ export async function onRequestPost({
     if (
       !env.RESEND_API_KEY ||
       !env.APPLICATION_EMAIL_TO ||
-      !env.APPLICATION_EMAIL_FROM
+      !env.APPLICATION_EMAIL_FROM ||
+      !env.TURNSTILE_SECRET_KEY
     ) {
-      return json({ error: 'Email service is not configured.' }, 500);
+      console.error('Application service configuration is incomplete.');
+
+      return json({ error: 'Application service is not configured.' }, 500);
     }
 
     const form = await request.formData();
@@ -76,6 +79,16 @@ export async function onRequestPost({
     // Required fields
     if (!fullName || !email || !phone || !position || !location) {
       return json({ error: 'Please complete all required fields.' }, 400);
+    }
+
+    // Privacy Policy acknowledgment
+    const privacyConsent = form.get('privacyConsent');
+
+    if (privacyConsent !== 'accepted') {
+      return json(
+        { error: 'Please accept the Privacy Policy before submitting.' },
+        400
+      );
     }
 
     // Email validation
@@ -198,6 +211,7 @@ export async function onRequestPost({
       ['Location', location],
       ['LinkedIn', linkedin || 'Not provided'],
       ['Position applied for', position],
+      ['Privacy Policy acknowledgment', 'Accepted'],
     ];
 
     const html = `

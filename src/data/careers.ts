@@ -1,22 +1,4 @@
-import { Career, Opportunity } from './types';
-
-export const careers: Career[] = [
-  {
-    id: 'talent-acquisition-specialist',
-    title: 'Talent Acquisition Specialist',
-    department: 'Recruitment',
-    employmentType: 'Contract',
-    workMode: 'Remote',
-    location: 'United States',
-    description:
-      'Support candidate sourcing, screening, and recruitment coordination.',
-    requirements: [
-      'Experience with candidate sourcing',
-      'Strong communication skills',
-      'Ability to coordinate recruitment activities',
-    ],
-  },
-];
+import { Opportunity } from './types';
 
 export const careerBenefits = [
   {
@@ -214,58 +196,65 @@ export const opportunities: Opportunity[] = [
   },
 
   {
-    id: 'it-operations-coordinator',
-    title: 'IT & Operations Coordinator',
+    id: 'account-it-coordinator',
+    title: 'Account & IT Coordinator',
     level: 'Contract · Part-time',
-    location: 'United States, Latin America',
+    location: 'United States, Canada, LatAm',
     workType: 'Remote',
     employmentType: 'Independent Contractor · Part-time',
     category: 'Operations',
     icon: 'Settings',
+
     description:
-      'Support daily IT and business operations through effective coordination, communication, and process management.',
+      'Support daily IT operations, account coordination, and communication with our engineering team.',
+
     compensation:
-      'Part-time compensation to be discussed based on experience, availability, and responsibilities.',
+      'USD $100–$250 per month during the initial part-time engagement. Higher compensation and full-time opportunities may be available as responsibilities expand.',
+
     overview:
-      'Support the coordination of IT and business operations, helping maintain organized workflows, effective communication, and reliable day-to-day processes across a distributed team.',
+      'Help coordinate daily IT operations and account activities while maintaining reliable communication with our engineering team.',
+
     responsibilities: [
-      'Coordinate routine IT and operational activities.',
-      'Assist with internal documentation, records, and process organization.',
-      'Support communication between team members, candidates, and business partners.',
-      'Track assigned tasks, deadlines, and operational follow-ups.',
-      'Assist with onboarding coordination and administrative workflows.',
-      'Identify process gaps and suggest practical improvements.',
-      'Provide general coordination support for ongoing business activities.',
+      'Maintain an assigned computer with continuous remote accessibility and power availability.',
+      'Receive and securely keep company-related computer equipment when required. No forwarding or reshipping is required.',
+      'Assist with LinkedIn account updates and routine account coordination.',
+      'Maintain clear and consistent communication with the engineering team.',
+      'Coordinate routine IT tasks and operational follow-ups.',
+      'Provide updates on assigned activities and report relevant issues.',
     ],
+
     requirements: [
-      'Strong organizational and time-management skills.',
-      'Clear written and verbal communication skills.',
-      'Comfortable using common business and collaboration tools.',
-      'Ability to manage multiple tasks and follow established procedures.',
-      'Reliable internet access and ability to work remotely.',
-      'Professional English communication skills.',
-      'Availability for a part-time working arrangement.',
+      'Must be a citizen of the country where you are applying.',
+      'Have access to a secondary computer (not your primary personal computer), or be willing to use a personal computer initially under agreed conditions.',
+      'Availability for approximately 10 hours per week.',
+      'Reliable internet access and a suitable remote working environment.',
     ],
+
     niceToHave: [
-      'Experience in IT operations, project coordination, or business administration.',
-      'Familiarity with Slack, Microsoft 365, Google Workspace, or project management tools.',
-      'Experience supporting remote or international teams.',
-      'Basic understanding of IT services and business workflows.',
-      'Spanish or Portuguese language skills.',
+      'Professional English communication skills.',
+      'Familiarity with IT operations and basic troubleshooting.',
+      'Experience using Slack or similar collaboration tools.',
+      'Experience coordinating with technical or engineering teams.',
     ],
+
     benefits: [
-      'Remote part-time engagement.',
+      'Remote, part-time engagement.',
       'Flexible coordination within agreed working hours.',
       'Opportunity to gain experience in international IT operations.',
-      'Potential for expanded responsibilities as business needs grow.',
+      'Potential company-provided computer as responsibilities grow.',
+      'Opportunity for higher compensation ($500+ monthly) as responsibilities expand.',
+      'Potential transition to full-time employment based on performance and business needs.',
     ],
+
     applicationNote:
-      'Please indicate your country, time zone, weekly availability, and relevant coordination experience.',
+      'Please indicate your country of citizenship, time zone, weekly availability, computer access, and relevant experience.',
+
     searchTerms: [
+      'Account coordinator',
       'IT coordinator',
-      'operations assistant',
-      'administration',
-      'project support',
+      'IT operations assistant',
+      'Technical operations support',
+      'Remote operations coordinator',
     ],
   },
 
@@ -278,48 +267,63 @@ export const opportunities: Opportunity[] = [
     employmentType: 'Independent Contractor · Part-time',
     category: 'Recruitment',
     icon: 'Users',
+
     description:
-      'Connect qualified professionals with career opportunities while supporting candidate sourcing and recruitment activities.',
+      'Connect qualified professionals with career opportunities through candidate sourcing, recruitment coordination, and talent networking.',
+
     compensation:
-      'Referral and successful-placement incentives, with terms agreed in advance.',
+      'Initial trial period: $50 per successful hire. Following the trial, eligible partners may transition to an hourly compensation arrangement of $8–$12/hour, based on demonstrated ability, performance, and responsibilities.',
+
     overview:
-      'Help connect qualified professionals with career opportunities. Work with the recruitment team to identify candidates, build talent networks, and support communication throughout the recruitment process.',
+      'Build talent networks and connect qualified candidates with international career opportunities while collaborating with our recruitment team.',
+
     responsibilities: [
-      'Identify and source potential candidates through professional networks and recruitment channels.',
-      'Review candidate profiles and assess alignment with position requirements.',
-      'Communicate with candidates about relevant opportunities.',
-      'Coordinate candidate introductions and interview scheduling.',
-      'Maintain accurate candidate information and recruitment records.',
+      'Identify and source qualified candidates through LinkedIn and professional networks.',
+      'Review candidate profiles against job requirements.',
+      'Contact and engage potential candidates about relevant',
+      'Maintain candidate information and recruitment records.',
       'Follow up with candidates and provide timely updates.',
-      'Develop and maintain professional talent networks.',
+      'Communicate regularly with the recruitment team.',
+      'Support successful candidate placement and hiring activities.',
     ],
+
     requirements: [
-      'Strong interpersonal and communication skills.',
+      'Strong communication and interpersonal skills.',
       'Ability to identify and engage qualified professionals.',
       'Good organizational and follow-up skills.',
-      'Professional written and spoken English.',
       'Comfortable working independently in a remote environment.',
-      'Interest in recruitment, talent acquisition, or human resources.',
+      'Reliable internet access.',
+      'Availability for flexible part-time recruitment activities.',
     ],
+
     niceToHave: [
       'Previous experience in recruitment, sourcing, or talent acquisition.',
-      'Experience recruiting technology or professional-services candidates.',
-      'An established professional network in Latin America.',
-      'Familiarity with LinkedIn and applicant tracking systems.',
+      'Experience recruiting IT or technology professionals.',
+      'An established professional network.',
+      'Familiarity with LinkedIn and recruitment tools.',
+      'Professional English communication skills.',
       'Spanish or Portuguese language skills.',
     ],
+
     benefits: [
       'Remote, part-time contractor engagement.',
-      'Flexible schedule based on recruitment activities.',
-      'Referral and successful-placement incentives under agreed terms.',
+      'Flexible working schedule.',
+      'Initial trial-period incentive of $50 per successful hire.',
+      'Potential hourly compensation of $8–$12 after successful evaluation.',
+      'Additional referral bonuses for successful US candidate placements, subject to agreed terms.',
       'Opportunity to develop an international professional network.',
+      'Potential for expanded responsibilities and long-term collaboration.',
     ],
+
     applicationNote:
-      'Please describe your recruitment experience, professional network, country, and language capabilities.',
+      'Please describe your recruitment experience, country, time zone, professional network, language capabilities, and weekly availability.',
+
     searchTerms: [
       'talent acquisition',
       'recruiter',
-      'sourcing',
+      'talent partner',
+      'candidate sourcing',
+      'recruitment specialist',
       'candidate engagement',
     ],
   },
@@ -378,8 +382,8 @@ export const opportunities: Opportunity[] = [
     id: 'qa-automation-engineer',
     title: 'QA Automation Engineer',
     level: 'Mid-Senior',
-    location: 'Worldwide',
-    workType: 'Remote',
+    location: 'United States',
+    workType: 'Hybrid',
     employmentType: 'Project-based / Contract',
     category: 'Quality Engineering',
     icon: 'TestTube2',

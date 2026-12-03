@@ -116,17 +116,6 @@ export interface SiteMapRoute {
     | 'never';
   lastModified?: string;
 }
-export interface Career {
-  id: string;
-  title: string;
-  department: string;
-  employmentType: string;
-  workMode: string;
-  location: string;
-  description: string;
-  requirements: string[];
-  applyUrl?: string;
-}
 
 export interface Opportunity {
   id: string;
@@ -136,7 +125,7 @@ export interface Opportunity {
   workType: string;
   employmentType: string;
   category: string;
-  icon: string;
+  icon: IconName;
   description: string;
   compensation: string;
   overview: string;

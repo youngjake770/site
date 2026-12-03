@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 
 import PageWrapper from '@/components/PageWrapper';
 import { opportunities } from '@/data/careers';
+import { Button } from '@/components/ui/button';
 
 type Props = { params: Promise<{ id: string }> };
 

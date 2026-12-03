@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 
 import ApplicationForm from './ApplicationForm';
 import { opportunities, hiringStages } from '@/data/careers';
+import { Icon } from '@/components/ui/icon';
 
 export function ClientCareersSection() {
   const formRef = useRef<HTMLDivElement | null>(null);
@@ -64,6 +65,12 @@ export function ClientCareersSection() {
               className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900"
             >
               <div className="flex flex-wrap gap-2">
+                <Icon
+                  name={job.icon}
+                  className="w-6 h-6 text-indigo dark:text-sky"
+                  size={32}
+                />
+
                 <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
                   {job.category}
                 </span>

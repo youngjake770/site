@@ -120,6 +120,7 @@ export default function ApplicationForm({
 }: ApplicationFormProps) {
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState('');
+  const [privacyError, setPrivacyError] = useState('');
   const [success, setSuccess] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [token, setToken] = useState<string | null>(null);
@@ -227,20 +228,23 @@ export default function ApplicationForm({
       return;
     }
 
+    // Ensure the selected position and captcha token are included in the request.
+
     setSubmitting(true);
     setMessage('');
     setSuccess(false);
 
-    // Ensure the selected position and captcha token are included in the request.
     formData.set('position', values.position);
     formData.set('token', token);
 
-    setSubmitting(true);
-    setMessage('');
-    setSuccess(false);
+    const privacyConsent = formData.get('privacyConsent') === 'accepted';
 
-    // Ensure the selected position is included in the request.
-    formData.set('position', values.position);
+    if (!privacyConsent) {
+      setPrivacyError('Please accept the Privacy Policy to continue.');
+      return;
+    }
+
+    setPrivacyError('');
 
     try {
       const response = await fetch('/api/applications', {
@@ -284,7 +288,6 @@ export default function ApplicationForm({
       );
     } finally {
       setSubmitting(false);
-      // Tokens are single-use, so always request a new one
       turnstileRef.current?.reset();
       setToken(null);
     }
@@ -588,6 +591,46 @@ export default function ApplicationForm({
                 {message}
               </div>
             )}
+
+            <div className="border-t border-slate-100 pt-6">
+              <label className="flex items-start gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  name="privacyConsent"
+                  value="accepted"
+                  required
+                  onChange={(event) => {
+                    setPrivacyError(
+                      event.target.checked
+                        ? ''
+                        : 'Please accept the Privacy Policy to continue.'
+                    );
+                  }}
+                  className="mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600"
+                />
+
+                <span className="text-sm leading-6 text-slate-600">
+                  I have read and agree to the{' '}
+                  <a
+                    href="/privacy-policy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-indigo-700 underline hover:text-indigo-900"
+                  >
+                    Privacy Policy
+                  </a>
+                  . I understand how Open Heptagon collects and uses my
+                  application information.
+                  <span className="text-red-600"> *</span>
+                </span>
+              </label>
+
+              {privacyError && (
+                <p className="mt-2 text-xs font-medium text-red-600">
+                  {privacyError}
+                </p>
+              )}
+            </div>
 
             <div className="border-t border-slate-100 pt-6">
               <button

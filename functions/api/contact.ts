@@ -1,3 +1,5 @@
+import { verifyTurnstile } from 'functions/_lib/turnstile';
+
 interface Env {
   RESEND_API_KEY: string;
   APPLICATION_EMAIL_TO: string;
@@ -76,15 +78,18 @@ export async function onRequestPost({
     return json({ error: 'One or more fields are too long.' }, 400);
   }
 
-  if (message.length < 10 || message.length > 5000) {
+  // Turnstile verification
+  const ok = await verifyTurnstile(
+    token,
+    env.TURNSTILE_SECRET_KEY,
+    request.headers.get('CF-Connecting-IP')
+  );
+
+  if (!ok) {
     return json(
-      { error: 'Your message must be between 10 and 5000 characters.' },
+      { error: 'Captcha verification failed. Please try again.' },
       400
     );
-  }
-
-  if (!token) {
-    return json({ error: 'Please complete the captcha and try again.' }, 400);
   }
 
   const safeName = escapeHtml(name);
